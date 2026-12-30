@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<title>Higher Education ERP Portal — Course Shortlisting, Counselling & WhatsApp</title>
+<title>Find My College — Higher Education ERP Portal — Course Shortlisting, Counselling & WhatsApp</title>
 <style>
 :root{
   --paper:#f7f3ea; --paper2:#fffdf7; --ink:#1c2b3a; --ink2:#43536b; --mut:#6d7a89;
@@ -82,13 +82,24 @@ form .f{margin-bottom:13px}form label{font-size:11px;font-weight:700;letter-spac
 code{background:var(--wash);padding:1px 6px;border-radius:2px;font-size:12px;font-family:"IBM Plex Mono",monospace}
 pre{background:var(--navy);color:#e8e2cf;padding:16px;border-radius:2px;overflow:auto;font-size:12.5px;line-height:1.65;white-space:pre-wrap;font-family:"IBM Plex Mono",monospace}
 ol,ul{line-height:1.65}
+.emi{border:1px solid var(--rule2);background:#fbf6e8;padding:12px 14px;margin-top:12px}
+.emi h4{margin:0 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--oxd)}
+.emi .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.emi label{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);display:block;margin-bottom:4px}
+.emi select,.emi input{width:100%;padding:7px 9px;border:1px solid var(--rule2);border-radius:2px;background:#fff;font-family:inherit;font-size:14px}
+.emi .out{margin-top:10px;font-size:13.5px;line-height:1.65}
+.emi .out b{font-family:Fraunces,Georgia,serif;font-size:19px}
+.dombar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;border:1px solid var(--rule2);border-left:3px solid var(--green);background:#eef3ec;padding:12px 16px;margin-top:14px}
+.dombar label{font-weight:700;cursor:pointer}
+.dombar input{width:18px;height:18px;vertical-align:-3px}
+.strike{text-decoration:line-through;color:var(--mut);font-size:14px;font-family:"Public Sans",sans-serif}
 
 @media(max-width:820px){#mobileNavWrap{display:block!important;margin-bottom:14px}}
 </style>
 </head>
 <body>
 <div class="topbar">
-  <div><div class="logo" id="brandName"><span>Your Institute</span> — HigherEd ERP</div><div class="sub">Course shortlisting and counselling for online degrees — January 2027 intake</div></div>
+  <div><div class="logo" id="brandName"><span>Find My College</span> — HigherEd ERP</div><div class="sub">Course shortlisting and counselling for online degrees — January 2027 intake</div></div>
   <span style="flex:1"></span>
   <input id="globalSearch" type="text" placeholder="Search MBA, MCA, BBA, fees…">
   <button class="btn sec sm" onclick="showView('courses')">Shortlist (<span id="shortCount">0</span>)</button>
@@ -105,7 +116,7 @@ ol,ul{line-height:1.65}
     <button data-v="leads" onclick="showView('leads')">Leads &amp; Counselling CRM</button>
     <button data-v="whatsapp" onclick="showView('whatsapp')">WhatsApp Centre</button>
     <button data-v="guide" onclick="showView('guide')">Publish on GitHub Pages</button>
-    <div class="hint">Data source: <b>Copy of Brahamastra.xlsx</b> (CU / Shoolini / Uttaranchal / Galgotias fee sheets) + <b>Degree Jan 2027 Brochures</b> zip. Fees are indicative — always re-check the official university page before quoting a student.<br><br>Branding is a placeholder — change it in WhatsApp Settings.</div>
+    <div class="hint">Data source: <b>Jan 2027 fee master</b> + <b>Degree Jan 2027 brochures</b> (audited 30 Dec 2026). Fees marked verify must be re-checked on the official university page before quoting a student.</div>
   </nav>
 
   <main class="main">
@@ -129,7 +140,8 @@ ol,ul{line-height:1.65}
   <!-- COURSES -->
   <section id="view-courses" class="view">
     <h1>Courses &amp; Shortlist</h1>
-    <p class="lead">Fees below are the payable totals from your Jan-2027 sheets (CU: lump-sum <i>with</i> Early-Bird Discount; Shoolini: loanable/opt-out total; Galgotias: total incl. registration + exam + alumni; Uttaranchal: final fee after discount). Click <b>Brochure</b> for the PDF in this portal’s <code>brochures/</code> folder, <b>Apply</b> for the official university site.</p>
+    <p class="lead">Fees below are Jan-2027 payable totals from the fee master and brochures (CU: lump-sum <i>with</i> Early-Bird Discount, deadline verify; Shoolini: standard/opt-out total, Pay-After-Placement shown in notes; Galgotias: total incl. registration + exam + alumni; LPU: grant lump-sum, no-cost EMI total used in the calculator). Every card has an <b>EMI calculator</b>. Click <b>Brochure</b> for the PDF, <b>Apply</b> for the official university site.</p>
+    <div class="dombar"><label><input type="checkbox" id="shooliniDomicile" onchange="toggleDomicile(this.checked)"> Shoolini HP Domicile −20%</label><span class="small">On karte hi saari Shoolini fees, semester fee aur EMI automatically 20% less ho jayengi (original fee struck-through dikhegi). Domicile eligibility documents se verify karke hi student ko quote karein.</span></div>
     <div class="filters">
       <div><label>Search</label><input id="fText" type="text" placeholder="MBA, Data Science, Marketing…"></div>
       <div><label>University</label><select id="fUni"><option value="">All 16 universities</option></select></div>
@@ -219,14 +231,14 @@ ol,ul{line-height:1.65}
       <div class="card">
         <h3>Auto-reply simulator</h3>
         <div class="chat" id="chatBox">
-          <div class="bub">Welcome to <span class="inst">Your Institute</span>. Reply with a keyword: <b>MBA</b>, <b>Fees</b>, <b>Brochure</b>, <b>Apply</b>, <b>Scholarship</b> or type your course (e.g. “BCA”).</div>
+          <div class="bub">Welcome to <span class="inst">Find My College</span>. Reply with a keyword: <b>MBA</b>, <b>Fees</b>, <b>Brochure</b>, <b>Apply</b>, <b>Scholarship</b> or type your course (e.g. “BCA”).</div>
         </div>
         <div class="row"><input id="chatIn" type="text" placeholder="Type a student message… e.g. MBA fees?" style="flex:1;min-width:200px" onkeydown="if(event.key==='Enter')simSend()"><button class="btn wa" onclick="simSend()">Send</button></div>
         <p class="small">Simulator runs the same keyword rules you edit on the right. In production the WhatsApp API receives the message and replies identically — 24×7, even at midnight.</p>
       </div>
       <div class="card">
         <h3>Settings (saved in your browser)</h3>
-        <div class="f"><label>Institute / brand name</label><input id="sBrand" type="text" value="Your Institute"></div>
+        <div class="f"><label>Institute / brand name</label><input id="sBrand" type="text" value="Find My College"></div>
         <div class="f"><label>Counsellor name</label><input id="sCounsellor" type="text" value="Counsellor"></div>
         <div class="f"><label>WhatsApp number (with country code, digits only)</label><input id="sPhone" type="text" value="919876543210" placeholder="919876543210"></div>
         <button class="btn dark" onclick="saveSettings()">Save settings</button>
@@ -275,7 +287,7 @@ ol,ul{line-height:1.65}
     └── galgotias/        ← Galgotias University PDFs</pre>
   </section>
 
-  <p class="footer">Sources: fees &amp; comparison from “Copy of Brahamastra.xlsx” (CU Fees, SU Fees Jan-2027, GUUU, Uni-Comp, BBAMBA, Online vs Offline, Value Building Points sheets); brochures from “Degree Jan 2027 Brochures” zip. Accreditation/UGC-DEB/NAAC/NIRF &amp; official links cross-checked against university official portals and UGC-DEB / NIRF listings — re-verify each intake before quoting students. This is a counselling aid, not an official university admission page.</p>
+  <p class="footer">Sources: Jan 2027 fee master (priority), Jan 2027 brochures and brochure knowledge base; official university pages for gaps. Audited 30 Dec 2026. EMI figures are no-cost only where verified; otherwise they are estimates subject to lender/partner approval and processing charges. Shoolini HP domicile −20% is a counsellor toggle — verify domicile eligibility documents before quoting. This is a counselling aid, not an official university admission page.</p>
   </main>
 </div>
 
@@ -294,7 +306,7 @@ ol,ul{line-height:1.65}
 /* ============ STORAGE (guarded: works in artifacts & GitHub Pages) ============ */
 var MEM={};
 function store(k,v){ if(v===undefined){ try{var x=localStorage.getItem(k); return x?JSON.parse(x):null;}catch(e){ return MEM[k]||null; } } try{localStorage.setItem(k,JSON.stringify(v));}catch(e){MEM[k]=v;} }
-function brand(){ return store('erp_brand')||'Your Institute'; }
+function brand(){ return store('erp_brand')||'Find My College'; }
 function counsellor(){ return store('erp_counsellor')||'Counsellor'; }
 function waNum(){ return (store('erp_phone')||'919876543210').replace(/[^0-9]/g,''); }
 function inr(n){ return '₹'+Number(n).toLocaleString('en-IN'); }
@@ -312,7 +324,7 @@ var UNIS={
  shoolini:{id:'shoolini',name:'Shoolini University Online',short:'Shoolini Online',city:'Solan, Himachal Pradesh',color:'#5b3a1e',
    naac:'NAAC A+',ugc:'UGC recognised • UGC-DEB entitled (online)',nirf:'NIRF: Rank ~69–70 (University category)',
    site:'https://www.shooliniuniversity.edu/',apply:'https://shoolini.online/',lms:'Sikandar LMS • proctored internal + external exams',
-   usp:'Only university in this set with a Pay-After-Placement option for MBA/BBA/BCA/MCA — pay the balance fee only after placement (terms apply, verify current split). Research-led university claiming 400+ approved patents; Himachal scholarship 25% for HP students (per sheet).',
+   usp:'Only university in this set with a Pay-After-Placement option for MBA/BBA/BCA/MCA — pay the balance fee only after placement (terms apply, verify current split). Research-led university claiming 400+ approved patents; HP domicile students ke liye Courses tab par −20% domicile toggle hai (eligibility documents se verify karein).',
    career:'Pay-After-Placement + placement assistance, resume & interview prep',
    loan:'Fibe and other education-loan partners',reg:'₹500 application fee'},
  uu:{id:'uu',name:'Uttaranchal University Online',short:'Uttaranchal Online',city:'Dehradun, Uttarakhand',color:'#14452f',
@@ -326,7 +338,7 @@ var UNIS={
    site:'https://www.galgotiasuniversity.edu.in/',apply:'https://admissions.galgotiasuniversity.edu.in/',lms:'Galgotias LMS • CIA + proctored online exams',
    usp:'Most affordable in this set — popular for its low-fee online MBA and a full UG→PG ladder (BBA/BCA/M.Com/MA/MBA/MCA). WES-recognised for credential evaluation abroad; growing online alumni base; strong North-India presence.',
    career:'Placement support, interview prep & resume building',
-   loan:'Propelld / Kuhoo (per sheet)',reg:'₹1,200 one-time registration'},
+   loan:'No-cost EMI up to 20 months; EMI base = total minus ₹1,200 registration minus ₹1,000 alumni fee. Processing approx ₹700–₹1,500 in loan case (not fixed)',reg:'₹1,200 registration + ₹1,000 alumni fee (EMI se pehle alag)'},
  amity:{id:'amity',name:"Amity University Online",short:'Amity Online',city:'Noida, UP (+28 locations, global campuses)',color:'#7a1f2b',
    naac:'NAAC A+ (parent A++)',ugc:'UGC 2(f) • UGC-DEB entitled (online)',nirf:'Parent: NIRF University ~22, Management ~49 (2025) — verify latest',
    site:'https://amityonline.com',apply:'https://amityonline.com/',lms:'Amigo LMS • MCQ + case-study assessment • Sat/Sun live classes',
@@ -350,13 +362,13 @@ var UNIS={
    site:'https://smu.edu.in/',apply:'https://smude.edu.in/',lms:'EduNxt LMS • limited live lectures + recordings',
    usp:"One of India's most trusted names in distance/online education since the early 2000s — large alumni base in IT/BFSI, dual MBA specialisations, and honest affordable pricing (Rs 80,000–1.2 lakh range per sheet). Seven-Sister scholarship for North-East students. A safe, proven choice for working professionals.",
    career:'Career guidance + alumni jobs portal',
-   loan:'Propelld / LiquiLoans; installments',reg:'Rs 1,000 initial registration'},
+   loan:'Propelld / LiquiLoans; installments',reg:'Rs 500 application fee'},
  gla:{id:'gla',name:"GLA University Online",short:'GLA Online',city:'Mathura, Uttar Pradesh',color:'#3b2f63',
    naac:'NAAC A+',ugc:'UGC Recognised; AICTE Approved; UGC-DEB entitled — verify current list',nirf:'NIRF-listed — verify latest band',
    site:'https://www.gla.ac.in/',apply:'https://glaonline.com/',lms:'GLA LMS • 30% internal + 70% external proctored exams',
    usp:"NAAC A+ university from Mathura with very accessible eligibility (masters from ~30%, bachelors on 10+2 pass per sheet) and clear No-Cost EMI. MBA Rs 1,05,000 / MCA Rs 92,000 / BBA-BCA Rs 97,500 (per sheet). Good fit for students who need a low-barrier, budget-friendly degree.",
    career:'Placement support, interview prep & resume building',
-   loan:'Propelld; No-Cost EMI',reg:'Rs 2,000 application fee (per sheet)'},
+   loan:'No-Cost EMI (tenure partner se confirm karein)',reg:'₹500 registration + ₹1,800 alumni fee total me included'},
  upes:{id:'upes',name:"UPES Online (Dehradun)",short:'UPES Online',city:'Dehradun, Uttarakhand',color:'#0f4c5c',
    naac:'NAAC A (verify current cycle)',ugc:'UGC-DEB entitled (online) — verify current list',nirf:'NIRF-ranked university (Engineering/Management bands) — verify latest',
    site:'https://www.upes.ac.in/',apply:'https://www.upes.ac.in/',lms:'UPES online learning platform • weekend live sessions',
@@ -366,15 +378,15 @@ var UNIS={
  nmims:{id:'nmims',name:"NMIMS Online (SVKM's NMIMS)",short:'NMIMS Online',city:'Mumbai, Maharashtra',color:'#6d28d9',
    naac:'NAAC A++ (parent)',ugc:'UGC-DEB entitled — VERIFY current entitlement before quoting (2023 debarring history, later resolved per sources)',nirf:'Parent SVKM NMIMS: NIRF 2025 Management ~24 / University ~52 — verify latest',
    site:'https://nmims.edu/',apply:'https://nmims.edu/',lms:'NMIMS digital learning platform • proctored assessment',
-   usp:"Premium Mumbai brand with a strong management-school reputation and AACSB-accredited parent institution; WES-recognised. Fees are premium (Rs 2.0–2.2 lakh range per sources). IMPORTANT counsellor note: UGC debarred NMIMS online admissions for three sessions in 2023 — always confirm the current UGC-DEB entitlement on deb.ugc.ac.in before pitching this university.",
+   usp:"Premium Mumbai brand with a strong management-school reputation and AACSB-accredited parent institution; WES-recognised. Online MBA full-payment fee ₹1,96,000 (annual ₹2,10,000 / semester-wise ₹2,20,000, exam/processing extra); MBA (WX) alag product hai ₹4,00,000, 55% + 3 saal experience + interview. IMPORTANT counsellor note: UGC debarred NMIMS online admissions for three sessions in 2023 — always confirm the current UGC-DEB entitlement on deb.ugc.ac.in before pitching this university.",
    career:'NMIMS corporate network & placement assistance (verify for online track)',
    loan:'Loan assistance — verify current partners',reg:'Application fee as per official portal'},
  vgu:{id:'vgu',name:"Vivekananda Global University Online",short:'VGU Online',city:'Jaipur, Rajasthan',color:'#9a3412',
    naac:'NAAC A+ (3.29/4)',ugc:'UGC-DEB entitled (online) • AICTE approved MBA/MCA • WES recognised',nirf:'NIRF-listed — verify latest band',
    site:'https://onlinevgu.com',apply:'https://forms.onlinevgu.com',lms:'VGU online platform • AI interview practice, Coursera premium access',
-   usp:"Rajasthan's 'first Agentic AI university' pitch: NAAC A+, 4 free certifications (ICA, Zoho Books, Cambridge English + more), 6 months Coursera premium, paid internships and AI-powered interview practice. Fees Rs 61,200–1,27,500 range per sources; EMI from ~Rs 2,900/month. Jan-2027 admissions open, no entrance exam.",
+   usp:"Rajasthan's 'first Agentic AI university' pitch: NAAC A+, 4 free certifications (ICA, Zoho Books, Cambridge English + more), 6 months Coursera premium, paid internships and AI-powered interview practice. Jan-2027 fee master: MBA/MCA ₹1,50,000, BBA/BCA ₹1,32,000, BA/MA/MSc ₹72,000. Jan-2027 admissions open, no entrance exam.",
    career:'Paid internships, placement support, AI interview practice',
-   loan:'EMI from ~Rs 2,900/month (verify current plans)',reg:'Application fee as per official portal'},
+   loan:'EMI estimate — partner/tenure verify karein',reg:'Application fee as per official portal'},
  dsu:{id:'dsu',name:"Dayananda Sagar University Online",short:'DSU Online',city:'Bengaluru, Karnataka',color:'#134e4a',
    naac:'NAAC A+ (3.31, valid to 2029)',ugc:'UGC 2(f) • UGC-DEB entitled (online)',nirf:'NIRF-listed (no numeric rank in recent years) — verify latest',
    site:'https://www.dsu.edu.in/',apply:'https://admissions.dsuonline.com',lms:'DSU Online LMS • CDOE live + recorded sessions',
@@ -384,30 +396,30 @@ var UNIS={
  arka:{id:'arka',name:"Arka Jain University Online",short:'Arka Jain Online',city:'Jamshedpur, Jharkhand',color:'#7c3aed',
    naac:'NAAC A (verify current cycle)',ugc:'UGC-DEB approved (online programmes)',nirf:'NIRF-recognised — verify latest band',
    site:'https://www.arkajainuniversity.ac.in/',apply:'https://www.onlineaju.ac.in/',lms:'AJU online learning platform',
-   usp:"First NAAC 'A' state private university in Jharkhand/Bihar/West Bengal region (per sources) with affordable online MBA (~Rs 1,08,500 per sources), dual-specialisation MBA brochure in your set, and flexible learning for working professionals. A budget-friendly eastern-India option.",
+   usp:"First NAAC 'A' state private university in Jharkhand/Bihar/West Bengal region (per sources) with online MBA ₹1,08,500 (2026-27 prospectus; Jan-2027 fee verify karein, fee-master tab 31 Oct 2026 tak tha), dual-specialisation MBA brochure in your set, and flexible learning for working professionals. A budget-friendly eastern-India option.",
    career:'Placement support (verify per programme)',
    loan:'EMI options — verify current partners',reg:'Application fee as per official portal'},
  bvdu:{id:'bvdu',name:"Bharati Vidyapeeth (Deemed) University Online",short:'BVDU Online',city:'Pune, Maharashtra',color:'#831843',
    naac:'NAAC A++ (4th cycle 2024)',ugc:'UGC Category-I • UGC-DEB entitled (online) • AICTE • WES • AIMA member',nirf:'NIRF top-band university — verify latest rank',
    site:'https://www.bvuniversity.edu.in/',apply:'https://www.bvuniversity.edu.in/',lms:'BVDU online platform (DY Patil Learner App in sheet reflects shared delivery — verify) • 30/70 assessment',
-   usp:"38+ years deemed-university legacy (UGC Category-I, NAAC A++) with January-2027 information brochures for BBA/BCA/MBA/MCA already in your zip. MBA Rs 1,89,400 / MCA ~Rs 1,40,000 per sheet; no-cost EMI up to 16 months. Strong pick for healthcare/management aspirants who want a deemed-university tag.",
+   usp:"38+ years deemed-university legacy (UGC Category-I, NAAC A++) with January-2027 information brochures for BBA/BCA/MBA/MCA already in your zip. Jan-2027 brochures: MBA ₹1,78,000, MCA ₹1,48,000, BBA/BCA ₹1,31,000; no-cost EMI up to 16 months (verify). Strong pick for healthcare/management aspirants who want a deemed-university tag.",
    career:'Resume building, interview prep, placement portal, virtual internships (EdTech partners)',
-   loan:'Avanse (no-cost EMI support)',reg:'No registration fee (per sheet)'},
+   loan:'Avanse (no-cost EMI up to 16 months — verify)',reg:'₹2,000 application/registration first semester me included'},
  dpu:{id:'dpu',name:"Dr. D. Y. Patil University Online",short:'DPU Online',city:'Pune, Maharashtra',color:'#1e3a8a',
    naac:'NAAC A++ (CGPA ~3.64)',ugc:'Deemed University • UGC-DEB entitled • AICTE • AIU • WES',nirf:'NIRF ~41–44 (per sources) — verify latest',
    site:'https://www.dpu.edu.in/',apply:'https://www.dypatiluniversityonline.com/',lms:'DY Patil Learner App • Thu–Sat live classes 4–6 PM (attendance not mandatory)',
-   usp:" Founded by Padmashree Dr. D. Y. Patil; deemed university with NAAC A++, UGC-DEB + AICTE + WES. MBA Rs 1,89,400 (10+ specs incl. Healthcare, Event Mgmt) and MCA Rs 1,40,000 (5+ specs) per sheet. Claims 100% placement assistance with avg. Rs 5–20 LPA range (per sheet) — verify current placement report.",
+   usp:" Founded by Padmashree Dr. D. Y. Patil; deemed university with NAAC A++, UGC-DEB + AICTE + WES. MBA ₹1,89,400 (18 specs incl. Healthcare, Pharma, Fintech), MCA ₹1,40,000 (6 specs), BBA ₹1,45,400, BCA ₹1,25,000 (July-2026 fee sheet — Jan-2027 verify). Claims 100% placement assistance with avg. Rs 5–20 LPA range (per sheet) — verify current placement report.",
    career:'100% placement assistance claim; resume upload on placement portal; virtual internships',
    loan:'Avanse no-cost EMI up to 16 months (beyond: ~3.4% p.a. per sheet)',reg:'No registration fee'}
 };
 /* fee = total payable (₹) per Jan-2027 sheets; sem = per-semester fee */
 var COURSES=[
  /* CU */
- {id:'cu-bba',u:'cu',n:'BBA',s:'General',lvl:'UG',dur:'3 Years',fee:138749,sem:23125,b:'Online BBA.pdf',el:'10+2 pass',notes:'25% Early-Bird Discount applied (lump-sum). Regular lump-sum ₹1,84,998.'},
+ {id:'cu-bba',u:'cu',n:'BBA',s:'25 specialisations incl. Marketing, HR, Finance, Analytics, Digital Marketing, Logistics, Entrepreneurship',lvl:'UG',dur:'3 Years',fee:138749,sem:23125,b:'Online BBA.pdf',el:'10+2 pass (verify % in brochure)',notes:'25% Early-Bird Discount lump-sum. Regular ₹1,84,998. EBD deadline/conditions verify karein. Registration ₹1,000 extra.'},
  {id:'cu-bba-ba',u:'cu',n:'BBA in Business Analytics',s:'BBA-BA',lvl:'UG',dur:'3 Years',fee:178500,sem:29750,b:'BBA_BA (1).pdf',el:'10+2 pass',notes:'15% EBD. Regular lump-sum ₹2,10,000.'},
  {id:'cu-bca',u:'cu',n:'BCA',s:'General',lvl:'UG',dur:'3 Years',fee:139500,sem:23250,b:'BCA.pdf',el:'10+2 (Maths preferred)',notes:'25% EBD lump-sum. Regular ₹1,86,000.'},
  {id:'cu-bajmc',u:'cu',n:'BA Journalism & Mass Communication',s:'BAJMC',lvl:'UG',dur:'3 Years',fee:138002,sem:23000,b:'BA- JMC Brochure.pdf',el:'10+2 pass',notes:'25% EBD lump-sum. Regular ₹1,84,002.'},
- {id:'cu-mba',u:'cu',n:'MBA',s:'General + specialisations',lvl:'PG',dur:'2 Years',fee:175125,sem:43781,b:'MBA.pdf',el:'Graduation ~50%',notes:'25% EBD lump-sum. Regular ₹2,33,500. Specs: Marketing, HR, Finance, IB, Analytics & more.'},
+ {id:'cu-mba',u:'cu',n:'MBA',s:'25 specialisations incl. Marketing, HR, Finance, IB, Business Analytics, Digital Marketing, Logistics, Hospital Mgmt',lvl:'PG',dur:'2 Years',fee:175125,sem:43781,b:'MBA.pdf',el:'Graduation (verify % in brochure)',notes:'25% EBD lump-sum. Regular ₹2,33,500. EBD deadline verify karein. Registration ₹1,000 extra.'},
  {id:'cu-mba-ba',u:'cu',n:'MBA in Business Analytics (KPMG)',s:'MBA-BA • KPMG',lvl:'PG',dur:'2 Years',fee:185600,sem:46400,b:'MBA BA KPMG (1).pdf',el:'Graduation ~50%',notes:'20% EBD. Regular lump-sum ₹2,32,000. KPMG industry certification.'},
  {id:'cu-mba-pwc',u:'cu',n:'MBA — Triple Industry Certification (PwC & PMI)',s:'MBA • PwC + PMI',lvl:'PG',dur:'2 Years',fee:190400,sem:47600,b:'MBA-Tripple Industry Certification PWC & PMI.pdf',el:'Graduation ~50%',notes:'20% EBD. Regular lump-sum ₹2,38,000.'},
  {id:'cu-mca',u:'cu',n:'MCA',s:'General',lvl:'PG',dur:'2 Years',fee:131250,sem:32813,b:'MCA.pdf',el:'Graduation (+ Maths at UG level as applicable)',notes:'25% EBD lump-sum. Regular ₹1,75,000.'},
@@ -420,88 +432,101 @@ var COURSES=[
  {id:'cu-maeco',u:'cu',n:'MA Economics',s:'Economics',lvl:'PG',dur:'2 Years',fee:78750,sem:19688,b:'Onine CU - MA Economics Brochure.pdf',el:'Graduation',notes:'25% EBD lump-sum. Regular ₹1,05,000.'},
  {id:'cu-mscm',u:'cu',n:'MSc Mathematics',s:'Mathematics',lvl:'PG',dur:'2 Years',fee:79500,sem:19875,b:'Onine CU - Msc Maths Brochure.pdf',el:'Graduation with Maths',notes:'25% EBD lump-sum. Regular ₹1,06,000.'},
  /* Shoolini */
- {id:'su-mba',u:'shoolini',n:'MBA (incl. Pay-After-Placement option)',s:'Marketing, HR, Finance, Digital Mktg, Retail, BFSI, Ops & SCM…',lvl:'PG',dur:'2 Years',fee:130000,sem:32500,b:'MBA Brochure 1 (1).pdf',el:'Graduation 50%',notes:'Opt-out total ₹1,30,000. Pay-After-Placement loanable ₹1,34,300 (₹33,575/sem + placement-linked fee) — explain both. Regular ₹2,00,000, application ₹500.'},
- {id:'su-mca',u:'shoolini',n:'MCA (incl. Pay-After-Placement option)',s:'General / computing specialisations',lvl:'PG',dur:'2 Years',fee:125000,sem:31250,b:'MCA Brochure .pdf',el:'Graduation (+ Maths as applicable)',notes:'Opt-out ₹1,25,000; PAP loanable ₹1,27,500 (₹31,875/sem). Regular ₹2,00,000.'},
- {id:'su-bba',u:'shoolini',n:'BBA (incl. Pay-After-Placement option)',s:'General',lvl:'UG',dur:'3 Years',fee:96000,sem:16000,b:'BBA Brochure  1.pdf',el:'10+2 pass',notes:'Opt-out ₹96,000; PAP loanable ₹97,750 (₹16,292/sem). Regular ₹1,20,000.'},
- {id:'su-bca',u:'shoolini',n:'BCA (incl. Pay-After-Placement option)',s:'General',lvl:'UG',dur:'3 Years',fee:96000,sem:16000,b:'BCA Brochure 1.pdf',el:'10+2 (Maths preferred)',notes:'Opt-out ₹96,000; PAP loanable ₹97,750. Regular ₹1,20,000.'},
- {id:'su-bcom',u:'shoolini',n:'B.Com (Hons.)',s:'Hons.',lvl:'UG',dur:'3 Years',fee:90000,sem:15000,b:'BCOM (Hons.) Brochure  .pdf',el:'10+2 pass',notes:'Regular ₹1,00,000; early-bird total ₹90,000. Application ₹500.'},
+ {id:'su-mba',u:'shoolini',n:'MBA (incl. Pay-After-Placement option)',s:'Dual specialisation, 16 choices: Marketing, HR, Finance, Digital Mktg, Data Science & BA, Pharma & Health Care, BFSI, Ops & SCM, Retail, Agri Business etc.',lvl:'PG',dur:'2 Years',fee:130000,sem:32500,b:'MBA Brochure 1 (1).pdf',el:'Graduation 50% (5% relaxation SC/ST/OBC/EWS as printed)',notes:'Standard/opt-out total ₹1,30,000. Pay-After-Placement total ₹1,58,000 — ₹1,34,300 placement se pehle, ₹23,700 baad me (terms verify). Application ₹500 extra. HP domicile toggle par −20%.'},
+ {id:'su-mca',u:'shoolini',n:'MCA (incl. Pay-After-Placement option)',s:'AIML, Full-Stack Development, Data Science',lvl:'PG',dur:'2 Years',fee:125000,sem:31250,b:'MCA Brochure .pdf',el:'Graduation 50%; Maths background nahi to bridge course compulsory',notes:'Standard ₹1,25,000. PAP total ₹1,50,000 — ₹1,27,500 pehle, ₹22,500 placement ke baad. Application ₹500 extra.'},
+ {id:'su-bba',u:'shoolini',n:'BBA (incl. Pay-After-Placement option)',s:'6 specialisations incl. Marketing, HR, Finance, Digital Marketing, Computer Science, Direct Selling',lvl:'UG',dur:'3 Years',fee:96000,sem:16000,b:'BBA Brochure  1.pdf',el:'10+2 any discipline 40% (35% reserved categories as printed)',notes:'Standard ₹96,000. PAP total ₹1,15,000 — ₹97,750 pehle, ₹17,250 placement ke baad. Application ₹500 extra.'},
+ {id:'su-bca',u:'shoolini',n:'BCA (incl. Pay-After-Placement option)',s:'AIML, Cybersecurity, Full-Stack Development, Data Science',lvl:'UG',dur:'3 Years',fee:96000,sem:16000,b:'BCA Brochure 1.pdf',el:'10+2 any discipline 40% (Maths condition nahi)',notes:'Standard ₹96,000. PAP total ₹1,15,000 — ₹97,750 pehle, ₹17,250 placement ke baad. Application ₹500 extra.'},
+ {id:'su-bcom',u:'shoolini',n:'B.Com (Hons.)',s:'Accounting, Finance, Taxation',lvl:'UG',dur:'3 Years',fee:90000,sem:15000,b:'BCOM (Hons.) Brochure  .pdf',el:'10+2 any discipline 40%',notes:'Early-bird total ₹90,000 (regular ₹1,00,000). Application ₹500 extra.'},
  {id:'su-mbap',u:'shoolini',n:'MBA Premium',s:'Premium track',lvl:'PG',dur:'2 Years',fee:180000,sem:45000,b:'MBA Brochure 1 (1).pdf',el:'Graduation 50%',notes:'Regular ₹2,00,000; total shown ₹1,80,000 (10% early-bird). Ask university to confirm Premium inclusions.'},
  {id:'su-mscds',u:'shoolini',n:'MSc Data Science',s:'Data Science',lvl:'PG',dur:'2 Years',fee:120000,sem:30000,b:'MSc Data Science Brochure .pdf',el:'Graduation with Maths/quant',notes:'Regular ₹1,60,000; early-bird total ₹1,20,000.'},
- {id:'su-majmc',u:'shoolini',n:'MA Journalism & Mass Communication',s:'MAJMC',lvl:'PG',dur:'2 Years',fee:80000,sem:20000,b:'MAJMC Brochure  .pdf',el:'Graduation',notes:'Regular ₹1,33,333; early-bird total ₹80,000.'},
+ {id:'su-majmc',u:'shoolini',n:'MA Journalism & Mass Communication',s:'MAJMC',lvl:'PG',dur:'2 Years',fee:80000,sem:20000,b:'MAJMC Brochure  .pdf',el:'Graduation any discipline 40% (5% relaxation as printed)',notes:'Early-bird total ₹80,000 (regular ₹1,33,333). Application ₹500 extra.'},
  {id:'su-maeng',u:'shoolini',n:'MA English',s:'English',lvl:'PG',dur:'2 Years',fee:60000,sem:15000,b:'',el:'Graduation',notes:'Regular ₹84,000; early-bird total ₹60,000. Brochure not in Jan-27 zip for this course — request from university.'},
  /* Uttaranchal */
- {id:'uu-ba',u:'uu',n:'BA',s:'General',lvl:'UG',dur:'3 Years',fee:67500,sem:11250,b:'brochure-ba.pdf',el:'10+2 pass',notes:'Final fee after 15% discount per sheet (orig. ₹72,000). Sheet yearly figure differs — reconfirm at admission.'},
- {id:'uu-bba',u:'uu',n:'BBA',s:'General',lvl:'UG',dur:'3 Years',fee:108000,sem:18000,b:'brochure-bba.pdf',el:'10+2 pass',notes:'15% discount (orig. ₹1,20,000). No-Cost EMI: Fibe / Propelld.'},
- {id:'uu-bca',u:'uu',n:'BCA',s:'General',lvl:'UG',dur:'3 Years',fee:108000,sem:18000,b:'brochure-bca.pdf',el:'10+2 (Maths preferred)',notes:'15% discount (orig. ₹1,20,000).'},
- {id:'uu-mba',u:'uu',n:'MBA',s:'Marketing, HR, Digital Mktg, BA, Finance, IB, IT, Logistics…',lvl:'PG',dur:'2 Years',fee:103600,sem:25900,b:'brochure-mba.pdf',el:'Graduation',notes:'30% discount (orig. ₹1,40,000).'},
- {id:'uu-mca',u:'uu',n:'MCA',s:'General',lvl:'PG',dur:'2 Years',fee:102000,sem:25500,b:'brochure-mca.pdf',el:'Graduation (+ Maths as applicable)',notes:'20% discount (orig. ₹1,20,000).'},
+ {id:'uu-ba',u:'uu',n:'BA',s:'General',lvl:'UG',dur:'3 Years',fee:67500,sem:11250,b:'brochure-ba.pdf',el:'10+2 pass',notes:'Semester-mode total ₹67,500. Yearly / one-time ₹61,500. No-cost EMI up to 20 months (Fibe/Propelld, partner terms verify).'},
+ {id:'uu-bba',u:'uu',n:'BBA',s:'General',lvl:'UG',dur:'3 Years',fee:108000,sem:18000,b:'brochure-bba.pdf',el:'10+2 pass',notes:'Semester-mode ₹1,08,000. Yearly / one-time ₹1,02,000. No-cost EMI: Fibe / Propelld.'},
+ {id:'uu-bca',u:'uu',n:'BCA',s:'General',lvl:'UG',dur:'3 Years',fee:108000,sem:18000,b:'brochure-bca.pdf',el:'10+2 pass (Maths condition verify karein)',notes:'Semester-mode ₹1,08,000. Yearly / one-time ₹1,02,000.'},
+ {id:'uu-mba',u:'uu',n:'MBA',s:'Marketing, HR, Digital Mktg, Business Analytics, Finance, IB, IT, Logistics etc.',lvl:'PG',dur:'2 Years',fee:103600,sem:25900,b:'brochure-mba.pdf',el:'Graduation (passing level, % cutoff brochure me nahi)',notes:'Semester-mode ₹1,03,600. Yearly / one-time ₹99,600.'},
+ {id:'uu-mca',u:'uu',n:'MCA',s:'General',lvl:'PG',dur:'2 Years',fee:102000,sem:25500,b:'brochure-mca.pdf',el:'Any stream graduation — bina Maths bhi ho jata hai, bridge course nahi likha',notes:'Semester ₹25,500, total ₹1,02,000. Yearly ₹49,000, one-time ₹98,000.'},
  /* Galgotias */
- {id:'gu-mba',u:'galgotias',n:'MBA',s:'HR, Marketing, Finance, Operations, IB, Business Analytics…',lvl:'PG',dur:'2 Years',fee:80200,sem:17500,b:'MBA Brochure 2026.pdf',el:'Graduation',notes:'Total incl. ₹1,200 reg. + ₹8,000 exam + ₹1,000 alumni; tuition ₹35,000/yr. Most affordable MBA in this set.'},
- {id:'gu-mca',u:'galgotias',n:'MCA',s:'General',lvl:'PG',dur:'2 Years',fee:84200,sem:18500,b:'MCA Brochure 2026.pdf',el:'Graduation (+ Maths as applicable)',notes:'Tuition ₹37,000/yr; total incl. reg/exam/alumni ₹84,200.'},
- {id:'gu-mcom',u:'galgotias',n:'M.Com',s:'Commerce',lvl:'PG',dur:'2 Years',fee:50200,sem:10000,b:'M.COM Brochure 2026.pdf',el:'B.Com / relevant graduation',notes:'Tuition ₹20,000/yr.'},
- {id:'gu-maeng',u:'galgotias',n:'MA English',s:'English',lvl:'PG',dur:'2 Years',fee:40200,sem:7500,b:'MA English 2026.pdf',el:'Graduation',notes:'Tuition ₹15,000/yr — lowest PG fee in this set.'},
- {id:'gu-maeco',u:'galgotias',n:'MA Economics',s:'Economics',lvl:'PG',dur:'2 Years',fee:40200,sem:7500,b:'MA Eco Brochure 2026.pdf',el:'Graduation',notes:'Tuition ₹15,000/yr.'},
- {id:'gu-mapol',u:'galgotias',n:'MA Political Science',s:'Political Science',lvl:'PG',dur:'2 Years',fee:40200,sem:7500,b:'MA(Political Science) Brochure 2026.pdf',el:'Graduation',notes:'Tuition ₹15,000/yr.'},
- {id:'gu-bba',u:'galgotias',n:'BBA',s:'General',lvl:'UG',dur:'3 Years',fee:77200,sem:10500,b:'BBA Brochure 2026.pdf',el:'10+2 pass',notes:'Tuition ₹21,000/yr; exam ₹12,000 total.'},
- {id:'gu-bca',u:'galgotias',n:'BCA',s:'General',lvl:'UG',dur:'3 Years',fee:83200,sem:11500,b:'BCA Brochure 2026.pdf',el:'10+2 (Maths preferred)',notes:'Tuition ₹23,000/yr.'},
+ {id:'gu-mba',u:'galgotias',n:'MBA',s:'Dual specialisation: Marketing, HR (OBHR), Finance, Operations, IB, Business Analytics & IT, Healthcare',lvl:'PG',dur:'2 Years',fee:80200,emi:78000,sem:17500,b:'MBA Brochure 2026.pdf',el:'Bachelor degree, koi % cutoff nahi likha',notes:'Total ₹80,200 incl. ₹1,200 registration + ₹8,000 exam + ₹1,000 alumni. No-cost EMI 20 months sirf ₹78,000 par = ₹3,900/month. Processing approx ₹700–₹1,500 loan case me.'},
+ {id:'gu-mca',u:'galgotias',n:'MCA',s:'Pathways: AIML, Data Science & Data Engineering, Cloud Computing, Cybersecurity',lvl:'PG',dur:'2 Years',fee:84200,emi:82000,sem:18500,b:'MCA Brochure 2026.pdf',el:'Bachelor degree — Maths/stream/% condition nahi likhi',notes:'Total incl. registration/exam/alumni. EMI base ₹82,000 (₹2,200 pehle alag), 20 months no-cost EMI.'},
+ {id:'gu-mcom',u:'galgotias',n:'M.Com',s:'Commerce',lvl:'PG',dur:'2 Years',fee:50200,emi:48000,sem:10000,b:'M.COM Brochure 2026.pdf',el:'B.Com / relevant graduation',notes:'Tuition ₹20,000/yr.'},
+ {id:'gu-maeng',u:'galgotias',n:'MA English',s:'English',lvl:'PG',dur:'2 Years',fee:40200,emi:38000,sem:7500,b:'MA English 2026.pdf',el:'Graduation',notes:'Tuition ₹15,000/yr — lowest PG fee in this set.'},
+ {id:'gu-maeco',u:'galgotias',n:'MA Economics',s:'Economics',lvl:'PG',dur:'2 Years',fee:40200,emi:38000,sem:7500,b:'MA Eco Brochure 2026.pdf',el:'Graduation',notes:'Tuition ₹15,000/yr.'},
+ {id:'gu-mapol',u:'galgotias',n:'MA Political Science',s:'Political Science',lvl:'PG',dur:'2 Years',fee:40200,emi:38000,sem:7500,b:'MA(Political Science) Brochure 2026.pdf',el:'Graduation',notes:'Tuition ₹15,000/yr.'},
+ {id:'gu-bba',u:'galgotias',n:'BBA',s:'General',lvl:'UG',dur:'3 Years',fee:77200,emi:75000,sem:10500,b:'BBA Brochure 2026.pdf',el:'10+2 pass',notes:'Tuition ₹21,000/yr; exam ₹12,000 total.'},
+ {id:'gu-bca',u:'galgotias',n:'BCA',s:'General',lvl:'UG',dur:'3 Years',fee:83200,emi:81000,sem:11500,b:'BCA Brochure 2026.pdf',el:'10+2 (Maths preferred)',notes:'Tuition ₹23,000/yr.'},
 /* Amity */
- {id:'am-mba',u:'amity',n:'MBA',s:'Dual / General + 12+ specs (Finance, HR, Marketing, Digital Mktg, BA, DS, ACCA...)',lvl:'PG',dur:'2 Years',fee:200000,sem:25000,b:'Amity Brochure/Amity MBA Brochure.pdf',el:'Graduation >40% (per sheet)',notes:'Fee range PG Rs 1.7-2 lakh per sheet - confirm exact spec fee. Industry tracks: TCS iON, HCLTech, KPMG, Paytm; ACCA and dual-spec options.'},
- {id:'am-mca',u:'amity',n:'MCA',s:'General, ML-AI (TCS iON), Cybersecurity (HCL), Blockchain, AR/VR, Software Engg',lvl:'PG',dur:'2 Years',fee:192500,sem:24063,b:'Amity Brochure/MCA Brochure.pdf',el:'Graduation >40%',notes:'Select exact track fee on official portal (PG range Rs 1.7-2 lakh).'},
- {id:'am-bba',u:'amity',n:'BBA',s:'General, BBA+MBA integrated, KPMG BA track',lvl:'UG',dur:'3 Years',fee:160000,sem:13333,b:'Amity Brochure/BBA Brochure.pdf',el:'10+2 >40%',notes:'UG range Rs 99K-1.6L per sheet - confirm track. BBA + MBA brochure also in Brochures tab.'},
- {id:'am-bca',u:'amity',n:'BCA',s:'General, Data Analytics (TCS iON), Cloud Security, Data Engg (HCL), Software Engg',lvl:'UG',dur:'3 Years',fee:144000,sem:12000,b:'Amity Brochure/BCA Brochure.pdf',el:'10+2 >40%',notes:'UG range Rs 99K-1.6L. BCA+MCA integrated brochure also available.'},
- {id:'am-bcom',u:'amity',n:'B.Com / B.Com (Hons) / ACCA',s:'General, Hons, ACCA',lvl:'UG',dur:'3 Years',fee:120000,sem:10000,b:'Amity Brochure/BCOM Brochure.pdf',el:'10+2 >40%',notes:'Confirm exact fee per variant on official portal.'},
- {id:'am-ba',u:'amity',n:'BA / BAJMC / MA-JMC / MA Psychology',s:'BA, Journalism and Mass Comm, Psychology, Malayalam',lvl:'UG',dur:'3 Years',fee:99000,sem:8250,b:'Amity Brochure/BA Brochure.pdf',el:'10+2 >40% (UG); Graduation (PG)',notes:'BA/BAJMC brochures + MA Psychology, MA-JMC, MA PPG brochures in Brochures tab.'},
+ {id:'am-mba',u:'amity',n:'MBA',s:'Dual / General + specs: Finance, HR, Marketing, Digital Mktg, Business Analytics, Data Science, ACCA, Healthcare etc.',lvl:'PG',dur:'2 Years',fee:207000,sem:56300,b:'Amity Brochure/Amity MBA Brochure.pdf',el:'Graduation (brochure me % cutoff nahi)',notes:'One-time fee ₹2,07,000 (retail ₹2,25,000), yearly-mode total ₹2,13,750, sem ₹56,300. Dual/ACCA/Healthcare ₹3,02,680 one-time. Loan par discount kam ho jata hai — EMI estimate hai. Fee validity verify karein.'},
+ {id:'am-mca',u:'amity',n:'MCA',s:'General, ML-AI (TCS iON), Cybersecurity (HCLTech), Blockchain, AR/VR, Software Engineering',lvl:'PG',dur:'2 Years',fee:183080,sem:49800,b:'Amity Brochure/MCA Brochure.pdf',el:'Graduation (track-wise Maths condition verify karein)',notes:'One-time ₹1,83,080 (retail ₹1,99,000), yearly total ₹1,89,050. Specialisation track fee alag ho sakti hai — verify.'},
+ {id:'am-bba',u:'amity',n:'BBA',s:'General, BBA+MBA integrated, industry tracks',lvl:'UG',dur:'3 Years',fee:175120,sem:33200,b:'Amity Brochure/BBA Brochure.pdf',el:'10+2 pass',notes:'One-time ₹1,75,120 (retail ₹1,99,000), yearly total ₹1,89,050. Track fee verify karein.'},
+ {id:'am-bca',u:'amity',n:'BCA',s:'General, Data Analytics (TCS iON), Cloud & Security, Data Engineering (HCLTech), Software Engineering',lvl:'UG',dur:'3 Years',fee:154000,sem:29200,b:'Amity Brochure/BCA Brochure.pdf',el:'10+2 pass',notes:'One-time ₹1,54,000 (retail ₹1,75,000), yearly total ₹1,66,250. Track fee verify karein.'},
+ {id:'am-bcom',u:'amity',n:'B.Com / B.Com (Hons) / ACCA',s:'General, Hons, International Finance & Accounting (ACCA)',lvl:'UG',dur:'3 Years',fee:101200,sem:19200,b:'Amity Brochure/BCOM Brochure.pdf',el:'10+2 pass',notes:'B.Com one-time ₹1,01,200 (retail ₹1,15,000). Hons/ACCA variant fee verify karein. Hindi-medium B.Com ₹90,000.'},
+ {id:'am-ba',u:'amity',n:'BA / BAJMC',s:'BA, BA Malayalam, Journalism & Mass Communication',lvl:'UG',dur:'3 Years',fee:101200,sem:19200,b:'Amity Brochure/BA Brochure.pdf',el:'10+2 pass',notes:'BA one-time ₹1,01,200. Hindi-medium BA ₹90,000 (₹30,000/yr). MA-JMC ₹1,74,800, MA Public Policy ₹1,38,000 one-time — alag se verify karke quote karein.'},
  {id:'am-mscds',u:'amity',n:'MSc Data Science',s:'Data Science',lvl:'PG',dur:'2 Years',fee:184000,sem:23000,b:'Amity Brochure/MSC Data Science Brochure.pdf',el:'Graduation with quant background',notes:'PG range Rs 1.7-2 lakh - confirm exact fee.'},
- {id:'am-mcom',u:'amity',n:'M.Com / M.Com FinTech',s:'General, FinTech',lvl:'PG',dur:'2 Years',fee:170000,sem:21250,b:'Amity Brochure/MCOM Brochure.pdf',el:'B.Com / relevant graduation',notes:'MCOM Fintech brochure also in Brochures tab.'},
+ {id:'am-mcom',u:'amity',n:'M.Com / M.Com FinTech',s:'Financial Management, FinTech',lvl:'PG',dur:'2 Years',fee:170000,sem:21250,b:'Amity Brochure/MCOM Brochure.pdf',el:'Graduation degree (stream condition brochure me nahi)',notes:'Fee verify karein — brochure me fee nahi di, ye purana indicative figure hai.'},
  /* LPU - grant lumpsum shown, actual fee in notes */
- {id:'lpu-mba',u:'lpu',n:'MBA',s:'12 specs: Finance, HR, Marketing, Analytics, Digital Mktg, IB, Ops, BFSI, BA, Healthcare, IT, Logistics + Dual',lvl:'PG',dur:'2 Years',fee:146240,sem:40400,b:'LPU Online Programs Brochures Jan_27/MBA.pdf',el:'Bachelor 40-50% (final-year provisional)',notes:'With 20% Student Grant: lumpsum Rs 1,46,240 / Rs 40,400 per sem (actual Rs 2,00,000; No-Cost-EMI fee Rs 1,61,600). Reg Rs 1,000; exam Rs 2,000/sem included.'},
- {id:'lpu-mca',u:'lpu',n:'MCA',s:'AI/ML, Data Science, Cybersecurity, Full-Stack, AR/VR (Game Dev)',lvl:'PG',dur:'2 Years',fee:117440,sem:32400,b:'LPU Online Programs Brochures Jan_27/MCA.pdf',el:'Bachelor 40-50% (+ Maths as applicable)',notes:'Grant lumpsum Rs 1,17,440 / Rs 32,400 per sem (actual Rs 1,60,000; EMI fee Rs 1,29,600).'},
- {id:'lpu-bba',u:'lpu',n:'BBA',s:'General',lvl:'UG',dur:'3 Years',fee:111360,sem:20400,b:'LPU Online Programs Brochures Jan_27/BBA.pdf',el:'10+2 recognised board',notes:'Grant lumpsum Rs 1,11,360 / Rs 20,400 per sem (actual Rs 1,50,000; EMI Rs 1,22,400).'},
- {id:'lpu-bca',u:'lpu',n:'BCA',s:'General',lvl:'UG',dur:'3 Years',fee:111360,sem:20400,b:'LPU Online Programs Brochures Jan_27/BCA.pdf',el:'10+2 recognised board',notes:'Grant lumpsum Rs 1,11,360 / Rs 20,400 per sem (actual Rs 1,50,000).'},
- {id:'lpu-ba',u:'lpu',n:'BA',s:'General',lvl:'UG',dur:'3 Years',fee:89760,sem:16400,b:'LPU Online Programs Brochures Jan_27/B.A..pdf',el:'10+2 recognised board',notes:'Grant lumpsum Rs 89,760 / Rs 16,400 per sem (actual Rs 1,20,000; EMI Rs 98,400).'},
- {id:'lpu-mscds',u:'lpu',n:'MSc Data Science',s:'Data Science',lvl:'PG',dur:'2 Years',fee:117440,sem:32400,b:'LPU Online Programs Brochures Jan_27/M.Sc Data Science.pdf',el:'Graduation with Maths/quant',notes:'Grant lumpsum Rs 1,17,440 (actual Rs 1,60,000). New programme Aug-2026 per sheet.'},
- {id:'lpu-ma',u:'lpu',n:'MA (English / History / Pol. Science / Sociology)',s:'English, History, Political Science, Sociology',lvl:'PG',dur:'2 Years',fee:59840,sem:16400,b:'LPU Online Programs Brochures Jan_27/MA Specializations/M.A (English).pdf',el:'Graduation',notes:'Grant lumpsum Rs 59,840 / Rs 16,400 per sem (actual Rs 80,000; EMI Rs 65,600) for each MA subject.'},
- {id:'lpu-mcom',u:'lpu',n:'M.Com',s:'Commerce',lvl:'PG',dur:'2 Years',fee:74240,sem:20400,b:'LPU Online Programs Brochures Jan_27/M.Com.pdf',el:'B.Com / relevant graduation',notes:'Grant lumpsum Rs 74,240 (actual Rs 1,00,000).'},
- {id:'lpu-msc',u:'lpu',n:'MSc Mathematics / MSc Economics',s:'Mathematics, Economics',lvl:'PG',dur:'2 Years',fee:74240,sem:20400,b:'LPU Online Programs Brochures Jan_27/M.Sc Mathematics.pdf',el:'Graduation with Maths/Eco',notes:'Grant lumpsum Rs 74,240 each (actual Rs 1,00,000).'},
+ {id:'lpu-mba',u:'lpu',n:'MBA',s:'12 specs: Finance, HR, Marketing, Analytics, Digital Mktg, IB, Ops, BFSI, BA, Healthcare, IT, Logistics + Dual',lvl:'PG',dur:'2 Years',fee:146240,emi:161600,sem:40400,b:'LPU Online Programs Brochures Jan_27/MBA.pdf',el:'Bachelor 40-50% (final-year provisional)',notes:'With 20% Student Grant: lumpsum Rs 1,46,240 / Rs 40,400 per sem (actual Rs 2,00,000; No-Cost-EMI fee Rs 1,61,600). Reg Rs 1,000; exam Rs 2,000/sem included.'},
+ {id:'lpu-mca',u:'lpu',n:'MCA',s:'AI/ML, Data Science, Cybersecurity, Full-Stack, AR/VR (Game Dev)',lvl:'PG',dur:'2 Years',fee:117440,emi:129600,sem:32400,b:'LPU Online Programs Brochures Jan_27/MCA.pdf',el:'Any graduation; Maths nahi hai to Maths bridge, Computer background nahi to Computer bridge bhi',notes:'Grant lumpsum Rs 1,17,440 / Rs 32,400 per sem (actual Rs 1,60,000; No-Cost EMI total Rs 1,29,600). Registration ₹1,000 extra.'},
+ {id:'lpu-bba',u:'lpu',n:'BBA',s:'General',lvl:'UG',dur:'3 Years',fee:111360,emi:122400,sem:20400,b:'LPU Online Programs Brochures Jan_27/BBA.pdf',el:'10+2 recognised board',notes:'Grant lumpsum Rs 1,11,360 / Rs 20,400 per sem (actual Rs 1,50,000; EMI Rs 1,22,400).'},
+ {id:'lpu-bca',u:'lpu',n:'BCA',s:'General',lvl:'UG',dur:'3 Years',fee:111360,emi:122400,sem:20400,b:'LPU Online Programs Brochures Jan_27/BCA.pdf',el:'10+2 recognised board',notes:'Grant lumpsum Rs 1,11,360 / Rs 20,400 per sem (actual Rs 1,50,000; No-Cost EMI total Rs 1,22,400).'},
+ {id:'lpu-ba',u:'lpu',n:'BA',s:'General',lvl:'UG',dur:'3 Years',fee:89760,emi:98400,sem:16400,b:'LPU Online Programs Brochures Jan_27/B.A..pdf',el:'10+2 recognised board',notes:'Grant lumpsum Rs 89,760 / Rs 16,400 per sem (actual Rs 1,20,000; EMI Rs 98,400).'},
+ {id:'lpu-mscds',u:'lpu',n:'MSc Data Science',s:'Data Science',lvl:'PG',dur:'2 Years',fee:117440,emi:129600,sem:32400,b:'LPU Online Programs Brochures Jan_27/M.Sc Data Science.pdf',el:'Graduation with Maths/quant',notes:'Grant lumpsum Rs 1,17,440 (actual Rs 1,60,000). New programme Aug-2026 per sheet.'},
+ {id:'lpu-ma',u:'lpu',n:'MA (English / History / Pol. Science / Sociology)',s:'English, History, Political Science, Sociology',lvl:'PG',dur:'2 Years',fee:59840,emi:65600,sem:16400,b:'LPU Online Programs Brochures Jan_27/MA Specializations/M.A (English).pdf',el:'Graduation',notes:'Grant lumpsum Rs 59,840 / Rs 16,400 per sem (actual Rs 80,000; EMI Rs 65,600) for each MA subject.'},
+ {id:'lpu-mcom',u:'lpu',n:'M.Com',s:'Commerce',lvl:'PG',dur:'2 Years',fee:74240,emi:81600,sem:20400,b:'LPU Online Programs Brochures Jan_27/M.Com.pdf',el:'Commerce/Management/Economics/Accounts graduation, ya Maths/Economics subject raha ho',notes:'Grant lumpsum Rs 74,240 (actual Rs 1,00,000; No-Cost EMI total Rs 81,600).'},
+ {id:'lpu-msc',u:'lpu',n:'MSc Mathematics / MSc Economics',s:'Mathematics, Economics',lvl:'PG',dur:'2 Years',fee:74240,emi:81600,sem:20400,b:'LPU Online Programs Brochures Jan_27/M.Sc Mathematics.pdf',el:'Graduation with Maths/Eco',notes:'Grant lumpsum Rs 74,240 each (actual Rs 1,00,000).'},
  {id:'lpu-dip',u:'lpu',n:'Diploma - Business Admin (DBA) / Computer Applications (DCA)',s:'DBA, DCA (1-year)',lvl:'UG',dur:'1 Year',fee:37120,sem:20400,b:'LPU Online Programs Brochures Jan_27/DBA.pdf',el:'10+2 pass',notes:'Grant lumpsum Rs 37,120 (actual Rs 50,000). Good taster/short credential.'},
  /* MUJ */
- {id:'muj-mba',u:'muj',n:'MBA',s:'Finance, Marketing, HR, Analytics and DS, IT and FinTech, Ops, IB + Dual',lvl:'PG',dur:'2 Years',fee:170000,sem:21250,b:'Manipal University Jaipur/MUJ-MBA.pdf',el:'Graduation 50% (UG 40% in 12th)',notes:'Fee range Rs 1.2-1.7 lakh per sheet - confirm exact spec + dual fee. Reg Rs 500.'},
- {id:'muj-mca',u:'muj',n:'MCA',s:'General / computing',lvl:'PG',dur:'2 Years',fee:140000,sem:17500,b:'Manipal University Jaipur/MUJ-MCA.pdf',el:'Graduation 50% (+ Maths as applicable)',notes:'Confirm exact fee on official portal.'},
- {id:'muj-bba',u:'muj',n:'BBA',s:'General',lvl:'UG',dur:'3 Years',fee:120000,sem:10000,b:'Manipal University Jaipur/MUJ-BBA.pdf',el:'10+2 40%',notes:'Confirm exact fee; combined brochure also available.'},
- {id:'muj-bca',u:'muj',n:'BCA',s:'General',lvl:'UG',dur:'3 Years',fee:120000,sem:10000,b:'Manipal University Jaipur/MUJ-BCA.pdf',el:'10+2 40%',notes:'Confirm exact fee on official portal.'},
- {id:'muj-bcom',u:'muj',n:'B.Com / M.Com / MSc Mathematics / MA-JMC',s:'Commerce, Maths, Journalism (select via combined brochure)',lvl:'UG',dur:'3 Years',fee:120000,sem:10000,b:'Manipal University Jaipur/MUJ-Combined-Brochure.pdf',el:'As per programme',notes:'See Combined Brochure + MUJ-MSC-Mathematics.pdf in Brochures tab for exact fees.'},
+ {id:'muj-mba',u:'muj',n:'MBA',s:'Dual/super specialisation, 13 electives: Finance, Marketing, HR, Analytics & DS, IT & FinTech, Operations, IB, BFSI, Digital Mktg, Retail, SCM, Project, ISM',lvl:'PG',dur:'2 Years',fee:156400,sem:39100,b:'Manipal University Jaipur/MUJ-MBA.pdf',el:'Graduation 50% (45% reserved categories)',notes:'15% discount ke baad ₹1,56,400 (full ₹1,84,000). No-cost EMI available, discount mode-wise alag — calculator estimate hai. Application ₹500 extra.'},
+ {id:'muj-mca',u:'muj',n:'MCA',s:'AI & Data Science, Cloud Computing, Cybersecurity, AI & ML, Emerging Technologies',lvl:'PG',dur:'2 Years',fee:147600,sem:36900,b:'Manipal University Jaipur/MUJ-MCA.pdf',el:'Graduation 50% (45% reserved); non-computer/Maths-less ke liye bridge course',notes:'10% discount ke baad ₹1,47,600 (full ₹1,64,000). Application ₹500 extra.'},
+ {id:'muj-bba',u:'muj',n:'BBA',s:'HR, Marketing, Finance & Accounting, Entrepreneurship & Family Business, Data Analytics, Retail & E-Commerce, Digital Marketing',lvl:'UG',dur:'3 Years',fee:144000,sem:24000,b:'Manipal University Jaipur/MUJ-BBA.pdf',el:'10+2 ya 10+3 diploma, % condition nahi',notes:'₹24,000/sem, total ₹1,44,000. Application ₹500 extra.'},
+ {id:'muj-bca',u:'muj',n:'BCA',s:'Cloud Computing, Data Science & Analytics, Cyber Security',lvl:'UG',dur:'3 Years',fee:144000,sem:24000,b:'Manipal University Jaipur/MUJ-BCA.pdf',el:'10+2 ya 10+3 diploma, Maths condition nahi',notes:'₹24,000/sem, total ₹1,44,000. Application ₹500 extra.'},
+ {id:'muj-bcom',u:'muj',n:'B.Com',s:'Banking & FinTech, Business Accounting & Taxation, Accounting with AI, Economics, Business Analytics, Financial Analytics, E-Commerce, Digital Marketing with AI',lvl:'UG',dur:'3 Years',fee:105000,sem:17500,b:'Manipal University Jaipur/MUJ-BCOM.pdf',el:'10+2 ya 10+3 diploma, Commerce condition nahi',notes:'₹17,500/sem, total ₹1,05,000. Application ₹500 extra.'},
+ {id:'muj-mcom',u:'muj',n:'M.Com',s:'General (fixed structure)',lvl:'PG',dur:'2 Years',fee:108000,sem:27000,b:'Manipal University Jaipur/MUJ-Combined-Brochure.pdf',el:'Bachelor degree, stream/% condition nahi',notes:'₹27,000/sem, total ₹1,08,000.'},
+ {id:'muj-ma',u:'muj',n:'MA Economics / MA JMC',s:'Applied & Financial Economics / Strategic Communication, AI-Driven Media, Creator Economy',lvl:'PG',dur:'2 Years',fee:80000,sem:20000,b:'Manipal University Jaipur/MUJ-Combined-Brochure.pdf',el:'Bachelor degree, % condition nahi',notes:'Dono ₹20,000/sem, total ₹80,000 each.'},
+ {id:'muj-msc',u:'muj',n:'MSc Mathematics',s:'Mathematics, Data Science, Computational Science, Econometrics',lvl:'PG',dur:'2 Years',fee:84000,sem:21000,b:'Manipal University Jaipur/MUJ-MSC-Mathematics.pdf',el:'BSc ya graduation me Maths compulsory subject',notes:'₹21,000/sem, total ₹84,000.'},
  /* SMU */
- {id:'smu-mba',u:'smu',n:'MBA',s:'Marketing, Finance, HR, Systems, Ops and SCM, Healthcare (dual options)',lvl:'PG',dur:'2 Years',fee:120000,sem:15000,b:'Sikkim Manipal University/SMU-MBA.pdf',el:'Graduation 50%',notes:'Range Rs 80,000-1.2 lakh per sheet - confirm exact fee. Reg Rs 1,000.'},
- {id:'smu-mca',u:'smu',n:'MCA',s:'General',lvl:'PG',dur:'2 Years',fee:110000,sem:13750,b:'Sikkim Manipal University/SMU-MCA.pdf',el:'Graduation 50% (+ Maths)',notes:'Confirm exact fee on official portal.'},
- {id:'smu-bcom',u:'smu',n:'B.Com',s:'General',lvl:'UG',dur:'3 Years',fee:80000,sem:6667,b:'Sikkim Manipal University/SMU-BCOM.pdf',el:'10+2 40%',notes:'Confirm exact fee; BA brochure also available.'},
- {id:'smu-ma',u:'smu',n:'MA (English / Pol. Science / Sociology) / M.Com',s:'English, Political Science, Sociology, Commerce',lvl:'PG',dur:'2 Years',fee:80000,sem:10000,b:'Sikkim Manipal University/SMU-MA-English.pdf',el:'Graduation 50%',notes:'Separate brochures per subject in Brochures tab.'},
+ {id:'smu-mba',u:'smu',n:'MBA',s:'Dual specialisation: Marketing, Finance, HR, Systems, Operations & SCM, Healthcare',lvl:'PG',dur:'2 Years',fee:120000,sem:30000,b:'Sikkim Manipal University/SMU-MBA.pdf',el:'Graduation 50% (45% reserved category)',notes:'₹30,000/sem, total ₹1,20,000. Application ₹500 extra. No-cost EMI options verify karein.'},
+ {id:'smu-mca',u:'smu',n:'MCA',s:'Electives: Cloud Computing, Machine Learning, Data Warehousing & Mining, Distributed Systems',lvl:'PG',dur:'2 Years',fee:110000,sem:27500,b:'Sikkim Manipal University/SMU-MCA.pdf',el:'Graduation 50% (45% reserved); any stream bridge course ke saath',notes:'₹27,500/sem, total ₹1,10,000. Application ₹500 extra.'},
+ {id:'smu-bcom',u:'smu',n:'B.Com / BA',s:'BA majors: English, Political Science, Sociology',lvl:'UG',dur:'3 Years',fee:75000,sem:12500,b:'Sikkim Manipal University/SMU-BCOM.pdf',el:'10+2 any discipline, % condition nahi',notes:'Dono ₹12,500/sem, total ₹75,000 each.'},
+ {id:'smu-bba',u:'smu',n:'BBA',s:'Business Analytics & Fintech, Entrepreneurship, Operations & SCM, Banking & Insurance',lvl:'UG',dur:'3 Years',fee:90000,sem:15000,b:'Sikkim Manipal University/SMU-Combined-Brochure.pdf',el:'10+2 ya 10+3 diploma any discipline',notes:'₹15,000/sem, total ₹90,000.'},
+ {id:'smu-ma',u:'smu',n:'MA (English / Pol. Science / Sociology) / M.Com',s:'M.Com electives: Marketing, Finance',lvl:'PG',dur:'2 Years',fee:75000,sem:18750,b:'Sikkim Manipal University/SMU-MA-English.pdf',el:'Bachelor degree, stream/% condition nahi',notes:'Har programme ₹18,750/sem, total ₹75,000.'},
  /* GLA */
- {id:'gla-mba',u:'gla',n:'MBA',s:'Business Analytics, Finance, Banking, Logistics and SCM',lvl:'PG',dur:'2 Years',fee:105000,sem:13125,b:'GLA/BROCHURE GLA ONLINE MBA.pdf',el:'Accessible: ~30% in graduation (per sheet) - confirm',notes:'Rs 1,05,000 per sheet. App fee Rs 2,000.'},
- {id:'gla-mca',u:'gla',n:'MCA',s:'General',lvl:'PG',dur:'2 Years',fee:92000,sem:11500,b:'GLA/BROCHURE GLA ONLINE MCA.pdf',el:'Graduation (~30% per sheet) - confirm Maths rule',notes:'Rs 92,000 per sheet; No-Cost EMI.'},
- {id:'gla-bba',u:'gla',n:'BBA / BCA / B.Com',s:'General',lvl:'UG',dur:'3 Years',fee:97500,sem:8125,b:'GLA/BROCHURE GLA ONLINE BBA.pdf',el:'10+2 pass (per sheet)',notes:'Rs 97,500 per sheet. BCA + B.Com brochures in Brochures tab. Degree/marksheet samples also in folder.'},
+ {id:'gla-mba',u:'gla',n:'MBA',s:'Electives: Business Analytics, Finance, Banking, Logistics & SCM, Marketing, HR, IT, Operations',lvl:'PG',dur:'2 Years',fee:105300,sem:25750,b:'GLA/BROCHURE GLA ONLINE MBA.pdf',el:'Graduation pass (30% wala point verify karein)',notes:'Total ₹1,05,300 incl. ₹500 registration + ₹1,800 alumni + exam fees. Sem fee first sem ke baad ₹25,750.'},
+ {id:'gla-mca',u:'gla',n:'MCA',s:'General',lvl:'PG',dur:'2 Years',fee:94300,sem:23575,b:'GLA/BROCHURE GLA ONLINE MCA.pdf',el:'Graduation pass — Maths condition nahi likhi',notes:'Total ₹94,300 incl. registration/alumni/exam. No-cost EMI (tenure verify).'},
+ {id:'gla-bba',u:'gla',n:'BBA / BCA',s:'General',lvl:'UG',dur:'3 Years',fee:99800,sem:16250,b:'GLA/BROCHURE GLA ONLINE BBA.pdf',el:'10+2 pass',notes:'Total ₹99,800 each incl. registration/alumni/exam. Sem fee first sem ke baad ₹16,250.'},
+ {id:'gla-bcom',u:'gla',n:'B.Com',s:'Accounting & Finance elective',lvl:'UG',dur:'3 Years',fee:71300,sem:11883,b:'GLA/BROCHURE GLA ONLINE B.COM.pdf',el:'10+2 pass',notes:'Total ₹71,300 incl. registration/alumni/exam.'},
  /* UPES */
- {id:'up-mba',u:'upes',n:'MBA',s:'General specs + sector tracks: Power, Oil and Gas, Infrastructure, LSCM, BA, Ops, Digital Business, Finance, HR',lvl:'PG',dur:'2 Years',fee:0,sem:0,b:'UPES/MBA-in-Business-Analytics.pdf',el:'Graduation - confirm % on official portal',notes:'Fee not in institute sheets - quote only from official fee page. Each sector brochure in Brochures tab.'},
- {id:'up-mca',u:'upes',n:'MCA',s:'AI and ML, Data Science, Cybersecurity and Forensics',lvl:'PG',dur:'2 Years',fee:0,sem:0,b:'UPES/MCA-Data Science.pdf',el:'Graduation (+ Maths as applicable)',notes:'Fee: verify on official portal before quoting.'},
+ {id:'up-mba',u:'upes',n:'MBA',s:'Digital Business, Financial Mgmt, HRM, Business Analytics, Infrastructure, Operations, Logistics & SCM, Oil & Gas, Power',lvl:'PG',dur:'2 Years',fee:194999,sem:48750,b:'UPES/MBA-in-Business-Analytics.pdf',el:'Graduation 50% (45% agar 2+ saal work experience)',notes:'General tracks ₹1,94,999. Logistics & SCM ₹2,14,000, Oil & Gas / Power ₹2,39,999 — track confirm karke quote karein. Campus immersion included as printed.'},
+ {id:'up-mca',u:'upes',n:'MCA',s:'AI & ML, Cyber Security & Forensics, Data Science',lvl:'PG',dur:'2 Years',fee:189999,sem:47500,b:'UPES/MCA-Data Science.pdf',el:'Graduation 50% (45% with 2+ yrs experience); Maths preferably, warna bridge course',notes:'Total ₹1,89,999 har track. Exam mode brochure me nahi — verify karein.'},
  /* NMIMS */
- {id:'nm-mba',u:'nmims',n:'MBA (Wx)',s:'General MBA + Wx track brochures',lvl:'PG',dur:'2 Years',fee:210000,sem:26250,b:'NMINS/MBA Brochure_Digital_M100126.pdf',el:'Graduation - verify on official portal',notes:'Premium fee Rs 2.0-2.2L range per sources - confirm exact. VERIFY current UGC-DEB entitlement first (2023 history). UG brochure also available.'},
+ {id:'nm-mba',u:'nmims',n:'MBA (Online)',s:'Business Management, Business Analytics, IT Mgmt, Finance, Marketing, Operations & Data Sciences, HR',lvl:'PG',dur:'2 Years',fee:196000,sem:55000,b:'NMINS/MBA Brochure_Digital_M100126.pdf',el:'Graduation 50% (45% SC/ST/OBC/PwD)',notes:'Full-payment ₹1,96,000; annual ₹2,10,000; semester-wise ₹2,20,000 (₹55,000/sem). Processing/exam fee extra. MBA (WX) alag hai: ₹4,00,000, 55% + 3 saal experience + interview. Current UGC-DEB entitlement verify karke hi pitch karein.'},
+ {id:'nm-bba',u:'nmims',n:'BBA',s:'Marketing, Finance, Business Analytics',lvl:'UG',dur:'3 Years',fee:131000,sem:21833,b:'NMINS/UG Brochure_Digital_M100126.pdf',el:'12th any discipline 50% (45% SC/ST/OBC/PwD)',notes:'Full fee ₹1,31,000 (Business Analytics ₹1,45,000). Processing/exam extra.'},
+ {id:'nm-bcom',u:'nmims',n:'B.Com',s:'General',lvl:'UG',dur:'3 Years',fee:94000,sem:18000,b:'NMINS/UG Brochure_Digital_M100126.pdf',el:'12th any discipline 50% (45% SC/ST/OBC/PwD)',notes:'Full-payment ₹94,000; ₹18,000/sem ya ₹33,000/yr. Processing ₹1,200 + exam ₹800/subject extra.'},
  /* VGU */
- {id:'vgu-mba',u:'vgu',n:'MBA / MBA-IF / MBA-DFAA',s:'General, Industry-Focused (IF), DFAA tracks',lvl:'PG',dur:'2 Years',fee:127500,sem:15938,b:'Vivekananda Global University/MBA  Brochure (2).pdf',el:'Graduation - confirm %',notes:'Range Rs 61,200-1,27,500+ per sources; confirm track fee. One-page brochure also available.'},
- {id:'vgu-mca',u:'vgu',n:'MCA',s:'General',lvl:'PG',dur:'2 Years',fee:110000,sem:13750,b:'Vivekananda Global University/MCA  Brochure (1).pdf',el:'Graduation (+ Maths as applicable)',notes:'Confirm exact fee on onlinevgu.com / forms.onlinevgu.com.'},
- {id:'vgu-ug',u:'vgu',n:'BBA / BCA / BA',s:'BBA (incl. AAFT), BCA, BA',lvl:'UG',dur:'3 Years',fee:61200,sem:5100,b:'Vivekananda Global University/BBA  Brochure (1).pdf',el:'10+2 pass',notes:'From Rs 61,200 range per sources. BBA AAFT brochure separate.'},
- {id:'vgu-pg',u:'vgu',n:'MA English / MA-JMC / MSc Mathematics',s:'English, Journalism, Mathematics',lvl:'PG',dur:'2 Years',fee:80000,sem:10000,b:'Vivekananda Global University/MA English  Brochure (1).pdf',el:'Graduation',notes:'Confirm exact fees; Learners Guide PDFs in Brochures tab.'},
+ {id:'vgu-mba',u:'vgu',n:'MBA / MBA-IF / MBA-DFAA',s:'General, Industry-Focused (IF), Digital Finance & Accounting Analytics (DFAA)',lvl:'PG',dur:'2 Years',fee:150000,sem:37500,b:'Vivekananda Global University/MBA  Brochure (2).pdf',el:'Bachelor any stream',notes:'Jan-2027 fee master ₹1,50,000. Exam fee extra ho sakti hai — verify.'},
+ {id:'vgu-mca',u:'vgu',n:'MCA',s:'AI, Data Science, Blockchain, Cloud & Info Security, Full Stack electives',lvl:'PG',dur:'2 Years',fee:150000,sem:37500,b:'Vivekananda Global University/MCA  Brochure (1).pdf',el:'Graduation; Maths preferably, warna Maths + Computer bridge mandatory',notes:'Total ₹1,50,000. Exam fee ₹1,500/sem alag.'},
+ {id:'vgu-ug',u:'vgu',n:'BBA / BCA',s:'BBA: Digital Marketing, Fintech, Retail; BCA: UX, Data Science, Blockchain, AI, Cloud & Info Security',lvl:'UG',dur:'3 Years',fee:132000,sem:22000,b:'Vivekananda Global University/BBA  Brochure (1).pdf',el:'10+2 any stream ya 10+3 diploma',notes:'Jan-2027 fee master ₹1,32,000 each.'},
+ {id:'vgu-ba',u:'vgu',n:'BA',s:'General',lvl:'UG',dur:'3 Years',fee:72000,sem:12000,b:'Vivekananda Global University/BA  Brochure (1).pdf',el:'10+2 any stream ya 10+3 diploma',notes:'Total ₹72,000.'},
+ {id:'vgu-pg',u:'vgu',n:'MA English / MA-JMC / MSc Mathematics',s:'English, Journalism, Mathematics',lvl:'PG',dur:'2 Years',fee:72000,sem:18000,b:'Vivekananda Global University/MA English  Brochure (1).pdf',el:'Bachelor any stream (MSc Maths ke liye Maths subject)',notes:'Har programme total ₹72,000.'},
  /* DSU */
- {id:'dsu-mba',u:'dsu',n:'MBA',s:'General',lvl:'PG',dur:'2 Years',fee:0,sem:0,b:'DSU/DSU Online MBA Brochure.pdf',el:'Graduation - confirm %',notes:'Fee not in sheets - verify on dsuonline.com before quoting.'},
- {id:'dsu-mca',u:'dsu',n:'MCA',s:'General',lvl:'PG',dur:'2 Years',fee:0,sem:0,b:'DSU/DSU Online MCA Brochure.pdf',el:'Graduation (+ Maths as applicable)',notes:'Verify fee on official admissions portal.'},
- {id:'dsu-ug',u:'dsu',n:'BBA / BCA / B.Com',s:'General',lvl:'UG',dur:'3 Years',fee:0,sem:0,b:'DSU/DSU Online BBA Brochure.pdf',el:'10+2 pass',notes:'BCA + B.Com brochures in Brochures tab; verify fees officially.'},
+ {id:'dsu-mba',u:'dsu',n:'MBA',s:'Financial Mgmt, Marketing, HRM, IT & Systems, SCM, Entrepreneurship, Business Analytics, AI',lvl:'PG',dur:'2 Years',fee:130000,sem:32500,b:'DSU/DSU Online MBA Brochure.pdf',el:'Bachelor 50% (45% SC/ST/OBC)',notes:'Brochure total ₹1,30,000 (2026 admissions — Jan-2027 verify). Exam mode brochure me nahi.'},
+ {id:'dsu-mca',u:'dsu',n:'MCA',s:'15 electives: Cloud, Data Science, Blockchain, Quantum Computing, AI, Deep Learning, Big Data, IoT, NLP, Mobile App Dev etc.',lvl:'PG',dur:'2 Years',fee:130000,sem:32500,b:'DSU/DSU Online MCA Brochure.pdf',el:'Any stream graduation 50% (45% SC/ST/OBC); Maths nahi to bridge course',notes:'Total ₹1,30,000 (2026 brochure — Jan-2027 verify).'},
+ {id:'dsu-ug',u:'dsu',n:'BBA / BCA / B.Com',s:'BBA: Digital Mktg, SCM, BA; BCA: AI, ML, Big Data, Blockchain, Full Stack, DevOps, Ethical Hacking etc.; B.Com: Fintech, SCM, BA',lvl:'UG',dur:'3 Years',fee:130000,sem:21667,b:'DSU/DSU Online BBA Brochure.pdf',el:'10+2 45% (40% SC/ST/OBC)',notes:'Total ₹1,30,000 har programme. BBA/BCA brochure me ₹1,20,000 bhi print hai — quote se pehle verify karein.'},
  /* Arka Jain */
- {id:'arka-mba',u:'arka',n:'MBA / MBA Dual',s:'General, Dual specialisation',lvl:'PG',dur:'2 Years',fee:108500,sem:13563,b:'Arka Jain/Online MBA Brochure (1).pdf',el:'Graduation - confirm %',notes:'~Rs 1,08,500 per sources - confirm exact + dual fee.'},
- {id:'arka-ug',u:'arka',n:'BBA',s:'General',lvl:'UG',dur:'3 Years',fee:0,sem:0,b:'Arka Jain/Online BBA Brochure (1).pdf',el:'10+2 pass',notes:'MCA brochure also in set; verify fees on official portal.'},
+ {id:'arka-mba',u:'arka',n:'MBA / MBA Dual',s:'Marketing, Finance, HR, Data Analytics & AI, Operations & SCM, Project Mgmt, Health Care Mgmt (dual available)',lvl:'PG',dur:'2 Years',fee:108500,sem:27125,b:'Arka Jain/Online MBA Brochure (1).pdf',el:'Graduation 50% (45% reserved category)',notes:'MBA ₹1,08,500, MBA Dual ₹1,25,000 (2026-27 prospectus, registration+exam included). Jan-2027 fee verify — fee-master tab 31 Oct 2026 tak tha.'},
+ {id:'arka-mca',u:'arka',n:'MCA',s:'General (AI & ML, Big Data, Cloud, Python/Java subjects)',lvl:'PG',dur:'2 Years',fee:108500,sem:27125,b:'Arka Jain/Online MCA Brochure (1).pdf',el:'Graduation 50% (45% reserved); Maths condition nahi',notes:'Total ₹1,08,500 prospectus ke hisab se — Jan-2027 verify.'},
+ {id:'arka-ug',u:'arka',n:'BBA / B.Com / BCA',s:'General',lvl:'UG',dur:'3 Years',fee:116500,sem:19417,b:'Arka Jain/Online BBA Brochure (1).pdf',el:'10+2 ya 3-year diploma, % condition nahi; appearing candidates bhi eligible',notes:'Har programme ₹1,16,500 (2026-27 prospectus) — Jan-2027 verify.'},
  /* BVDU */
- {id:'bv-mba',u:'bvdu',n:'MBA',s:'Marketing, HR, Healthcare Mgmt, Finance, Retail, LSCM, IB, Entrepreneurship, Event, Digital Mktg, Analytics',lvl:'PG',dur:'2 Years',fee:189400,sem:23675,b:'BhartiyavidhyaPeeth University/Information Brochure Online Education January 2027 MBA (for Web).pdf',el:'Min. 40% in Bachelor any stream (per sheet)',notes:'Rs 1,89,400 per sheet; no-cost EMI to 16 months. Thu-Sat live classes.'},
- {id:'bv-mca',u:'bvdu',n:'MCA',s:'General, Cloud, Full Stack, Data Analytics, AI/ML, Cybersecurity',lvl:'PG',dur:'2 Years',fee:140000,sem:17500,b:'BhartiyavidhyaPeeth University/Information Brochure Online Education January 2027 MCA (for Web).pdf',el:'BCA/CS/IT/Engg/Science min 40% (per sheet)',notes:'~Rs 1,40,000 per sheet. BBA/BCA Jan-27 brochures also available.'},
+ {id:'bv-mba',u:'bvdu',n:'MBA',s:'Dual specialisation, 14 choices: Marketing, HR, Finance, Business Analytics, Sports Mgmt, Healthcare/Hospitality, Retail, Project, Event, IB, Operations, IT, Infrastructure, Agribusiness',lvl:'PG',dur:'2 Years',fee:178000,sem:44000,b:'BhartiyavidhyaPeeth University/Information Brochure Online Education January 2027 MBA (for Web).pdf',el:'Graduation 50% (45% SC/ST only as printed)',notes:'Total ₹1,78,000: first sem ₹46,000 (₹2,000 application/registration included), phir ₹44,000/sem. No-cost EMI up to 16 months (verify).'},
+ {id:'bv-mca',u:'bvdu',n:'MCA',s:'Dual: Cloud, Full Stack, Data Analytics, AI/ML, Cybersecurity, Big Data, Blockchain, IoT, Mobile Computing, Data Mgmt, Information Systems',lvl:'PG',dur:'2 Years',fee:148000,sem:36500,b:'BhartiyavidhyaPeeth University/Information Brochure Online Education January 2027 MCA (for Web).pdf',el:'Graduation 50% (45% SC/ST); Maths/IT background nahi to bridge course',notes:'Total ₹1,48,000: first sem ₹38,500, phir ₹36,500/sem. No-cost EMI up to 16 months (verify).'},
+ {id:'bv-bba',u:'bvdu',n:'BBA',s:'Dual specialisation, 12-13 choices incl. Marketing, HR, Finance, Business Analytics, Sports, Event, IB, Project, IT, Retail, Hospitality',lvl:'UG',dur:'3 Years',fee:131000,sem:21500,b:'BhartiyavidhyaPeeth University/Information Brochure Online Education January 2027 BBA (for Web).pdf',el:'10+2 pass (brochure eligibility verify karein)',notes:'Total ₹1,31,000: sem 1 ₹23,500 (application+registration included), sem 2-6 ₹21,500 each. BBA Honours 4-year ₹1,74,000.'},
+ {id:'bv-bca',u:'bvdu',n:'BCA',s:'Data Science, Data Analysis, Information Security, Cloud, AI/ML etc.',lvl:'UG',dur:'3 Years',fee:131000,sem:21500,b:'BhartiyavidhyaPeeth University/Information Brochure Online Education January 2027 BCA (for Web).pdf',el:'10+2 pass (brochure eligibility verify karein)',notes:'Total ₹1,31,000: sem 1 ₹23,500 (application+registration included), sem 2-6 ₹21,500 each. Honours 4-year ₹1,74,000.'},
  /* DPU */
- {id:'dpu-mba',u:'dpu',n:'MBA',s:'Marketing, HR, Healthcare, Finance, Retail, LSCM, IB, Entrepreneurship, Event, Digital Mktg, Analytics (HAHM track)',lvl:'PG',dur:'2 Years',fee:189400,sem:11838,b:'DPU/MBA PPR NEW STRUCTURE.pdf',el:'Min. 40% in Bachelor any stream (per sheet)',notes:'Rs 1,89,400 per sheet (semester split in fee PDF). Prospectus + fee structure in Brochures tab.'},
- {id:'dpu-mca',u:'dpu',n:'MCA',s:'General, Cloud, Full Stack, Data Analytics, AI/ML, Cybersecurity',lvl:'PG',dur:'2 Years',fee:140000,sem:17500,b:'DPU/DPU COL Prospectus July 2026 Batch.pdf',el:'BCA/CS/IT/Engg/Science 40%+ (per sheet)',notes:'Rs 1,40,000 (40k+40k+30k+30k per sheet). Verify MCA fee split in prospectus.'}
+ {id:'dpu-mba',u:'dpu',n:'MBA',s:'18 specialisations: Marketing, Finance, HR, Digital Mktg, Hospital & Healthcare, Pharma, Fintech, Blockchain, Business Analytics, IB, Operations, IT, Retail, LSCM, Agribusiness, Project, Travel & Hospitality, Business Executive',lvl:'PG',dur:'2 Years',fee:189400,sem:47350,b:'DPU/MBA PPR NEW STRUCTURE.pdf',el:'Graduation 45% (reserved category relaxation verify karein)',notes:'Total ₹1,89,400 (50k/50k/45k/44.4k sem-wise). July-2026 fee sheet — Jan-2027 verify. No-cost EMI up to 16 months per sheet (EMI sheet me 18 bhi dikha — verify).'},
+ {id:'dpu-mca',u:'dpu',n:'MCA',s:'AI & ML, Blockchain, Business Analytics, Digital Marketing, FinTech, General',lvl:'PG',dur:'2 Years',fee:140000,sem:35000,b:'DPU/DPU COL Prospectus July 2026 Batch.pdf',el:'Any graduation 45% (verify)',notes:'Total ₹1,40,000 (40k/40k/30k/30k). July-2026 fees — Jan-2027 verify.'},
+ {id:'dpu-bba',u:'dpu',n:'BBA',s:'Marketing, Finance, Retail, E-Commerce, Shipping & Logistics, HR, IT & Systems, IB, BFSI',lvl:'UG',dur:'3 Years',fee:145400,sem:24233,b:'DPU/DPU Jul_26 Fee Structure New.pdf',el:'10+2 any stream with English, % condition nahi',notes:'3-year total ₹1,45,400 (35k/35k/30k/30k/15.4k/0 — last sem ₹0). Honours 4-year ₹1,92,400. July-2026 fees verify.'},
+ {id:'dpu-bca',u:'dpu',n:'BCA',s:'General (specialisations fee sheet me nahi)',lvl:'UG',dur:'3 Years',fee:125000,sem:20833,b:'DPU/DPU Jul_26 Fee Structure New.pdf',el:'10+2 pass (verify)',notes:'3-year total ₹1,25,000 (30k/30k/25k/25k/15k/0 — last sem ₹0). Honours ₹1,65,400. July-2026 fees verify.'}
 ];
 var SPECS=[
  ['Marketing','Entry 3–6; Exp. 8–18+','Marketing Manager, Brand Manager, Growth Marketer','HUL, ITC, P&G, Amazon, PepsiCo'],
@@ -558,15 +583,63 @@ var defaultRules=[
 ];
 var rules=store('erp_rules')||defaultRules;
 function saveState(){ store('erp_short',shortlist); store('erp_cmp',compareIds); store('erp_leads',leads); store('erp_rules',rules); }
+/* ============ EMI + SHOOLINI DOMICILE ============ */
+var shooliniDomicile=!!store('erp_shoolini_domicile');
+var emiState={};
+var EMI_TERMS={
+ galgotias:{max:20,verified:true,label:'No-cost EMI (verified)',separate:2200,separateNote:'₹1,200 registration + ₹1,000 alumni pehle alag dena hai, EMI base me nahi hai. Processing approx ₹700–₹1,500 loan case me.'},
+ lpu:{max:24,verified:true,label:'No-cost EMI total (verified)',note:'Calculator LPU no-cost EMI total par hai, grant lump-sum par nahi. Registration ₹1,000 extra, initial ₹5,000 final fee me adjust hota hai. Tenure partner se confirm karein.'},
+ uu:{max:20,verified:true,label:'No-cost EMI (Fibe/Propelld)',note:'Fibe: first EMI payable, no processing fee per sheet. Propelld PF ₹999. Partner approval par depend karega.'},
+ shoolini:{max:24,verified:true,label:'No-cost EMI / loan (Propelld, Fibe, Jodo)',note:'Application ₹500 extra. PAP option par EMI structure alag hoga — terms verify karein.'},
+ muj:{max:24,verified:true,label:'No-cost EMI (mode-wise discount alag)',note:'MBA/MCA discount EMI mode par alag hai, isliye ye estimate hai. Application ₹500 extra.'},
+ smu:{max:24,verified:true,label:'No-cost EMI options',note:'MBA/MCA par semester/annual no-cost EMI + discount options — partner se confirm karein.'},
+ gla:{max:20,verified:true,label:'No-cost EMI',note:'Tenure aur partner terms confirm karein.'},
+ bvdu:{max:16,verified:true,label:'No-cost EMI up to 16 months (verify)',note:'Avanse ke through, tenure/approval verify karein.'},
+ dpu:{max:16,verified:true,label:'No-cost EMI up to 16 months (verify)',note:'Sheet me 16 months hai, EMI sheet me 18 bhi dikha — quote se pehle verify karein.'}
+};
+function emiTerms(c){ return EMI_TERMS[c.u]||{max:24,verified:false,label:'EMI estimate',note:'Final EMI lender/partner approval, tenure aur processing charges par depend karegi.'}; }
+function domicileOn(c){ return c.u==='shoolini'&&shooliniDomicile; }
+function effFee(c){ return domicileOn(c)?Math.round(c.fee*0.8):c.fee; }
+function effSem(c){ return domicileOn(c)?Math.round(c.sem*0.8):c.sem; }
+function emiBase(c){ var b=(c.emi||c.fee); return domicileOn(c)?Math.round(b*0.8):b; }
+function emiCalc(c,tenure,down){ var base=emiBase(c); var loan=Math.max(0,base-Math.max(0,down||0)); var monthly=tenure?Math.round(loan/tenure):0; var sep=emiTerms(c).separate||0; return {base:base,loan:loan,monthly:monthly,separate:sep,total:sep+Math.max(0,down||0)+monthly*tenure}; }
+function defaultTenure(c){ var m=emiTerms(c).max; return m>=20?20:m; }
+function emiHtml(c){
+ if(!c.fee) return '<div class="emi"><h4>EMI Calculator</h4><div class="out">Fee verify hone ke baad EMI calculate hoga.</div></div>';
+ var t=emiTerms(c); var st=emiState[c.id]||{}; var tenure=st.tenure||defaultTenure(c); var down=st.down||0;
+ var opts=[6,9,12,16,18,20,24,30,36].filter(function(x){return x<=t.max;});
+ if(opts.indexOf(tenure)<0)tenure=defaultTenure(c);
+ var r=emiCalc(c,tenure,down);
+ return '<div class="emi"><h4>EMI Calculator — '+esc(t.label)+'</h4>'+
+ '<div class="grid2"><div><label>Tenure (months)</label><select id="emi-t-'+c.id+'" onchange="updateEmi(\''+c.id+'\')">'+opts.map(function(x){return '<option value="'+x+'"'+(x===tenure?' selected':'')+'>'+x+' months</option>';}).join('')+'</select></div>'+
+ '<div><label>Down payment (₹)</label><input id="emi-d-'+c.id+'" type="number" min="0" step="500" value="'+down+'" oninput="updateEmi(\''+c.id+'\')"></div></div>'+
+ '<div class="out" id="emi-o-'+c.id+'">'+emiOutHtml(c,tenure,down,r)+'</div>'+
+ '<div class="small" style="margin-top:6px">'+esc(t.separateNote||t.note||'')+(t.verified?'':' Ye estimate hai, no-cost guarantee nahi.')+'</div></div>';
+}
+function emiOutHtml(c,tenure,down,r){
+ return 'Monthly EMI <b>'+inr(r.monthly)+'</b> × '+tenure+' months<br>EMI base: '+inr(r.base)+(down?' • Down payment: '+inr(down)+' • Loan amount: '+inr(r.loan):'')+(r.separate?'<br>EMI se pehle alag: '+inr(r.separate):'')+'<br>Total payable: <b style="font-size:15px">'+inr(r.total)+'</b>'+(domicileOn(c)?' <span class="badge g">HP Domicile −20% applied</span>':'');
+}
+function updateEmi(id){
+ var c=COURSES.filter(function(x){return x.id===id;})[0]; if(!c)return;
+ var tenure=Number(document.getElementById('emi-t-'+id).value||defaultTenure(c));
+ var down=Math.max(0,Number(document.getElementById('emi-d-'+id).value||0));
+ if(down>emiBase(c))down=emiBase(c);
+ emiState[id]={tenure:tenure,down:down};
+ document.getElementById('emi-o-'+id).innerHTML=emiOutHtml(c,tenure,down,emiCalc(c,tenure,down));
+}
+function toggleDomicile(on){
+ shooliniDomicile=!!on; store('erp_shoolini_domicile',shooliniDomicile);
+ renderCourses(); renderCompare(); renderDashboard(); renderUniversities(); fillLeadCourses();
+}
 function applySettingsUI(){
  document.getElementById('brandName').innerHTML='<span>'+esc(brand())+'</span> — HigherEd ERP';
  document.querySelectorAll('.inst').forEach(function(e){e.textContent=brand();});
  var b=document.getElementById('sBrand'),c=document.getElementById('sCounsellor'),p=document.getElementById('sPhone');
  if(b){b.value=brand();c.value=counsellor();p.value=waNum();}
 }
-function saveSettings(){ store('erp_brand',document.getElementById('sBrand').value.trim()||'Your Institute'); store('erp_counsellor',document.getElementById('sCounsellor').value.trim()||'Counsellor'); store('erp_phone',document.getElementById('sPhone').value.trim()); applySettingsUI(); alert('Settings saved. WhatsApp messages will now use “'+brand()+'”.'); }
+function saveSettings(){ store('erp_brand',document.getElementById('sBrand').value.trim()||'Find My College'); store('erp_counsellor',document.getElementById('sCounsellor').value.trim()||'Counsellor'); store('erp_phone',document.getElementById('sPhone').value.trim()); applySettingsUI(); alert('Settings saved. WhatsApp messages will now use “'+brand()+'”.'); }
 function openSettings(){ var m=document.getElementById('settingsModal'); document.getElementById('mBrand').value=brand(); document.getElementById('mCounsellor').value=counsellor(); document.getElementById('mPhone').value=waNum(); m.style.display='block'; }
-function saveFromModal(){ store('erp_brand',document.getElementById('mBrand').value.trim()||'Your Institute'); store('erp_counsellor',document.getElementById('mCounsellor').value.trim()||'Counsellor'); store('erp_phone',document.getElementById('mPhone').value.trim()); applySettingsUI(); document.getElementById('settingsModal').style.display='none'; }
+function saveFromModal(){ store('erp_brand',document.getElementById('mBrand').value.trim()||'Find My College'); store('erp_counsellor',document.getElementById('mCounsellor').value.trim()||'Counsellor'); store('erp_phone',document.getElementById('mPhone').value.trim()); applySettingsUI(); document.getElementById('settingsModal').style.display='none'; }
 
 /* ============ NAV ============ */
 function showView(v){ document.querySelectorAll('.view').forEach(function(s){s.classList.remove('on');}); document.getElementById('view-'+v).classList.add('on'); document.querySelectorAll('.side button').forEach(function(b){b.classList.toggle('on',b.dataset.v===v);}); window.scrollTo(0,0); if(v==='compare')renderCompare(); }
@@ -575,14 +648,14 @@ function showView(v){ document.querySelectorAll('.view').forEach(function(s){s.c
 function uniBadges(c){ var u=UNIS[c.u]; return '<span class="badge">'+esc(u.naac)+'</span><span class="badge g">UGC-DEB Entitled ✓</span><span class="badge o">'+esc(u.nirf)+'</span>'; }
 function brochureUrl(c){ return c.b?('brochures/'+c.u+'/'+encodeURI(c.b)):''; }
 function renderDashboard(){
- var fees=COURSES.map(function(c){return c.fee;}).filter(function(x){return x>0;}); var minF=Math.min.apply(null,fees),maxF=Math.max.apply(null,fees);
+ var fees=COURSES.map(function(c){return effFee(c);}).filter(function(x){return x>0;}); var minF=Math.min.apply(null,fees),maxF=Math.max.apply(null,fees);
  document.getElementById('stats').innerHTML=
   '<div class="stat"><b>'+COURSES.length+'</b><span>PROGRAMMES LISTED</span></div>'+
   '<div class="stat"><b>16</b><span>UNIVERSITIES</span></div>'+
   '<div class="stat"><b>'+inr(minF)+' – '+inr(maxF)+'</b><span>TOTAL FEE RANGE</span></div>'+
   '<div class="stat"><b>'+shortlist.length+'</b><span>SHORTLISTED COURSES</span></div>'+
   '<div class="stat"><b>'+leads.length+'</b><span>LEADS CAPTURED</span></div>';
- document.getElementById('uniCards').innerHTML=Object.keys(UNIS).map(function(k){var u=UNIS[k];var cs=COURSES.filter(function(c){return c.u===k;});var pos=cs.map(function(c){return c.fee;}).filter(function(x){return x>0;});var mn=pos.length?Math.min.apply(null,pos):0;
+ document.getElementById('uniCards').innerHTML=Object.keys(UNIS).map(function(k){var u=UNIS[k];var cs=COURSES.filter(function(c){return c.u===k;});var pos=cs.map(function(c){return effFee(c);}).filter(function(x){return x>0;});var mn=pos.length?Math.min.apply(null,pos):0;
   return '<div class="card"><h3>'+esc(u.name)+'</h3><p>'+esc(u.city)+'</p><div><span class="badge g">'+esc(u.naac)+'</span><span class="badge">UGC-DEB Entitled</span><span class="badge o">'+esc(u.nirf)+'</span></div><p>'+esc(u.usp)+'</p><p><b>'+cs.length+' programmes</b> • Fees from <b>'+(mn?inr(mn):'see official site')+'</b></p><div class="row"><button class="btn dark sm" onclick="filterUni(\''+k+'\')">View courses</button><a class="btn sec sm" style="text-decoration:none" href="'+u.apply+'" target="_blank" rel="noopener">Official site</a></div></div>';}).join('');
 }
 function filterUni(k){ document.getElementById('fUni').value=k; showView('courses'); renderCourses(); }
@@ -591,22 +664,23 @@ function renderUniversities(){
   return '<div class="card"><h3>'+esc(u.name)+'</h3><p><b>'+esc(u.city)+'</b></p>'+
   '<div class="kv"><b>UGC / UGC-DEB</b><span>'+esc(u.ugc)+'</span><b>NAAC</b><span>'+esc(u.naac)+'</span><b>NIRF</b><span>'+esc(u.nirf)+'</span><b>Official website</b><span><a href="'+u.site+'" target="_blank" rel="noopener">'+esc(u.site)+'</a></span><b>Apply online</b><span><a href="'+u.apply+'" target="_blank" rel="noopener">'+esc(u.apply)+'</a></span><b>Learning platform</b><span>'+esc(u.lms)+'</span><b>Registration</b><span>'+esc(u.reg)+'</span><b>Loan / EMI</b><span>'+esc(u.loan)+'</span><b>Career help</b><span>'+esc(u.career)+'</span></div>'+
   '<p style="margin-top:10px">'+esc(u.usp)+'</p><div class="row"><button class="btn dark sm" onclick="filterUni(\''+k+'\')">See programmes & fees</button><button class="btn wa sm" onclick="shareUniWA(\''+k+'\')">WhatsApp this university</button></div></div>';}).join('');
- var rows=Object.keys(UNIS).map(function(k){var u=UNIS[k];var cs=COURSES.filter(function(c){return c.u===k;});return '<tr><td><b>'+esc(u.short)+'</b><br><span class="small">'+esc(u.city)+'</span></td><td>'+esc(u.ugc)+'</td><td>'+esc(u.naac)+'</td><td>'+esc(u.nirf)+'</td><td>'+cs.length+'</td><td>'+inr(Math.min.apply(null,cs.map(function(c){return c.fee;})))+' onwards</td></tr>';}).join('');
+ var rows=Object.keys(UNIS).map(function(k){var u=UNIS[k];var cs=COURSES.filter(function(c){return c.u===k;});var pos=cs.map(function(c){return effFee(c);}).filter(function(x){return x>0;});return '<tr><td><b>'+esc(u.short)+'</b><br><span class="small">'+esc(u.city)+'</span></td><td>'+esc(u.ugc)+'</td><td>'+esc(u.naac)+'</td><td>'+esc(u.nirf)+'</td><td>'+cs.length+'</td><td>'+(pos.length?inr(Math.min.apply(null,pos))+' onwards':'verify')+'</td></tr>';}).join('');
  document.getElementById('accredTable').innerHTML='<tr><th>University</th><th>UGC / UGC-DEB</th><th>NAAC</th><th>NIRF</th><th>Programmes here</th><th>Fee from</th></tr>'+rows;
 }
 
 /* ============ RENDER: courses / compare ============ */
 function updateCounts(){ document.getElementById('shortCount').textContent=''+shortlist.length; document.getElementById('shortCount2').textContent=shortlist.length; }
-function courseText(c){ var u=UNIS[c.u]; return c.n+(c.s?' ('+c.s+')':'')+' — '+u.name+'\nTotal fee: '+inr(c.fee)+' ('+c.dur+') • Semester fee: '+inr(c.sem)+'\nEligibility: '+c.el+'\n'+u.naac+' • UGC-DEB entitled\nBrochure & apply links: see the '+brand()+' portal.'; }
+function courseText(c){ var u=UNIS[c.u]; var t=defaultTenure(c); var r=emiCalc(c,t,0);
+ return c.n+(c.s?' ('+c.s+')':'')+' — '+u.name+'\nTotal fee: '+inr(effFee(c))+' ('+c.dur+')'+(domicileOn(c)?' (HP domicile −20% applied, original '+inr(c.fee)+')':'')+' • Semester fee: '+inr(effSem(c))+'\nEMI: '+inr(r.monthly)+'/month × '+t+' months (EMI base '+inr(r.base)+(r.separate?', plus '+inr(r.separate)+' upfront alag':'')+') — '+emiTerms(c).label+'\nEligibility: '+c.el+'\n'+u.naac+' • UGC-DEB entitled\nBrochure & apply links: see the '+brand()+' portal.'; }
 function renderCourses(){
  var t=(document.getElementById('fText').value||'').toLowerCase(), u=document.getElementById('fUni').value, l=document.getElementById('fLevel').value, mf=Number(document.getElementById('fFee').value||0);
- var list=COURSES.filter(function(c){ return (!u||c.u===u)&&(!l||c.lvl===l)&&(!mf||c.fee<=mf)&&(!t||(c.n+' '+c.s+' '+UNIS[c.u].name).toLowerCase().indexOf(t)>-1); });
+ var list=COURSES.filter(function(c){ return (!u||c.u===u)&&(!l||c.lvl===l)&&(!mf||effFee(c)<=mf)&&(!t||(c.n+' '+c.s+' '+UNIS[c.u].name).toLowerCase().indexOf(t)>-1); });
  document.getElementById('noCourses').style.display=list.length?'none':'block';
  document.getElementById('courseGrid').innerHTML=list.map(function(c){var un=UNIS[c.u];var isS=shortlist.indexOf(c.id)>-1,isC=compareIds.indexOf(c.id)>-1;
   return '<div class="card'+(isS?' shot':'')+'"><div style="display:flex;justify-content:space-between;gap:8px"><span class="badge" style="background:#0f2a44;color:#fff">'+esc(un.short)+'</span><span class="badge g">'+c.lvl+' • '+esc(c.dur)+'</span></div>'+
   '<h3 style="margin-top:8px">'+esc(c.n)+'</h3><p style="margin:0">'+esc(c.s||'')+'</p><div style="margin:6px 0">'+uniBadges(c)+'</div>'+
-  '<div class="fee">'+(c.fee?inr(c.fee)+' <small>total'+(c.sem?' • '+inr(c.sem)+'/sem':'')+'</small>':'<small>Fee on official site - verify before quoting</small>')+'</div>'+
-  '<p><b>Eligibility:</b> '+esc(c.el)+'<br>'+esc(c.notes||'')+'</p>'+
+  '<div class="fee">'+(c.fee?(domicileOn(c)?'<span class="strike">'+inr(c.fee)+'</span> ':'')+inr(effFee(c))+' <small>total'+(c.sem?' • '+inr(effSem(c))+'/sem':'')+(domicileOn(c)?' • HP Domicile −20%':'')+'</small>':'<small>Fee on official site - verify before quoting</small>')+'</div>'+
+  '<p><b>Eligibility:</b> '+esc(c.el)+'<br>'+esc(c.notes||'')+'</p>'+emiHtml(c)+
   '<div class="row"><button class="btn sm '+(isS?'wa':'dark')+'" onclick="toggleShort(\''+c.id+'\')">'+(isS?'Shortlisted':'Shortlist')+'</button>'+
   '<label style="font-size:13px"><input type="checkbox" '+(isC?'checked':'')+' onchange="toggleCompare(\''+c.id+'\',this.checked)"> Compare</label></div>'+
   '<div class="row">'+(c.b?'<a class="btn sec sm" style="text-decoration:none" href="'+brochureUrl(c)+'" target="_blank" rel="noopener">Brochure</a>':'<span class="small">Brochure on request</span>')+
@@ -622,7 +696,7 @@ function renderCompare(){
  if(!cs.length){ document.getElementById('compareWrap').innerHTML='<div class="note">Nothing selected yet. Shortlist a course on the Courses tab and tick Compare on up to four courses.</div>'; return; }
  function row(label,fn){ return '<tr><th style="background:#eef2f7;color:#0f2a44">'+label+'</th>'+cs.map(function(c){return '<td>'+fn(c)+'</td>';}).join('')+'</tr>'; }
  var html='<div class="tblwrap"><table><tr><th></th>'+cs.map(function(c){return '<td style="background:#0f2a44;color:#fff"><b>'+esc(c.n)+'</b><br><span style="font-size:12px">'+esc(UNIS[c.u].name)+'</span></td>';}).join('')+'</tr>'+
-  row('Total fee',function(c){return '<b>'+inr(c.fee)+'</b>';})+row('Per semester',function(c){return inr(c.sem);})+
+  row('Total fee',function(c){return '<b>'+inr(effFee(c))+'</b>'+(domicileOn(c)?'<br><span class="small">HP domicile −20%, original '+inr(c.fee)+'</span>':'');})+row('Per semester',function(c){return inr(effSem(c));})+row('EMI (default tenure)',function(c){var t=defaultTenure(c);var r=emiCalc(c,t,0);return '<b>'+inr(r.monthly)+'/month</b> × '+t+'<br><span class="small">EMI base '+inr(r.base)+(r.separate?', +'+inr(r.separate)+' upfront':'')+' • '+esc(emiTerms(c).label)+'</span>';})+
   row('Level / Duration',function(c){return c.lvl+' • '+esc(c.dur);})+row('Eligibility',function(c){return esc(c.el);})+
   row('NAAC',function(c){return esc(UNIS[c.u].naac);})+row('UGC-DEB',function(c){return 'Entitled ✓';})+
   row('NIRF',function(c){return esc(UNIS[c.u].nirf);})+row('Specialisations / notes',function(c){return esc(c.s)+'<br><span class="small">'+esc(c.notes||'')+'</span>';})+
@@ -633,13 +707,13 @@ function renderCompare(){
 }
 function shortlistCourses(){ return shortlist.map(function(id){return COURSES.filter(function(c){return c.id===id;})[0];}).filter(Boolean); }
 function shareShortlistWA(){ var cs=shortlistCourses(); if(!cs.length){alert('Shortlist at least one course first, using the Shortlist button on any course card.');showView('courses');return;}
- var txt='Namaste! I shortlisted these online programmes for you via '+brand()+':\n\n'+cs.map(function(c,i){return (i+1)+'. '+c.n+' — '+UNIS[c.u].short+'\n   Total '+inr(c.fee)+' • '+inr(c.sem)+'/semester • '+UNIS[c.u].naac+' • UGC-DEB entitled';}).join('\n\n')+'\n\nReply with the course name for its brochure, or CALL for a counselling call. — '+counsellor()+', '+brand();
+ var txt='Namaste! I shortlisted these online programmes for you via '+brand()+':\n\n'+cs.map(function(c,i){return (i+1)+'. '+c.n+' — '+UNIS[c.u].short+'\n   Total '+inr(effFee(c))+' • '+inr(effSem(c))+'/semester • '+UNIS[c.u].naac+' • UGC-DEB entitled';}).join('\n\n')+'\n\nReply with the course name for its brochure, or CALL for a counselling call. — '+counsellor()+', '+brand();
  window.open(waLink(txt),'_blank'); }
 function shareCompareWA(){ var cs=compareIds.map(function(id){return COURSES.filter(function(c){return c.id===id;})[0];}).filter(Boolean); if(!cs.length)return;
- var txt='Comparison via '+brand()+':\n\n'+cs.map(function(c,i){return (i+1)+'. '+c.n+' ('+UNIS[c.u].short+') — Total '+inr(c.fee)+', '+inr(c.sem)+'/sem, '+c.dur+', '+UNIS[c.u].naac+'. Brochure: '+c.b+' on the portal.';}).join('\n\n')+'\n\nWhich one shall we provisionally shortlist for documents? — '+counsellor();
+ var txt='Comparison via '+brand()+':\n\n'+cs.map(function(c,i){return (i+1)+'. '+c.n+' ('+UNIS[c.u].short+') — Total '+inr(effFee(c))+', '+inr(effSem(c))+'/sem, '+c.dur+', '+UNIS[c.u].naac+'. Brochure: '+c.b+' on the portal.';}).join('\n\n')+'\n\nWhich one shall we provisionally shortlist for documents? — '+counsellor();
  window.open(waLink(txt),'_blank'); }
 function shareUniWA(k){ var u=UNIS[k]; var cs=COURSES.filter(function(c){return c.u===k;});
- var txt='Why '+u.name+'?\n• '+u.ugc+'\n• '+u.naac+'\n• '+u.nirf+'\n• '+u.usp+'\n\nProgrammes here: '+cs.map(function(c){return c.n+' ('+inr(c.fee)+')';}).join(', ')+'\nApply: '+u.apply+'\n— '+counsellor()+', '+brand();
+ var txt='Why '+u.name+'?\n• '+u.ugc+'\n• '+u.naac+'\n• '+u.nirf+'\n• '+u.usp+'\n\nProgrammes here: '+cs.map(function(c){return c.n+' ('+inr(effFee(c))+')';}).join(', ')+'\nApply: '+u.apply+'\n— '+counsellor()+', '+brand();
  window.open(waLink(txt),'_blank'); }
 
 /* ============ RENDER: specs / brochures ============ */
@@ -654,7 +728,7 @@ function renderBrochures(){
 }
 
 /* ============ LEADS ============ */
-function fillLeadCourses(){ document.getElementById('lCourse').innerHTML=COURSES.map(function(c){return '<option value="'+esc(c.n+' — '+UNIS[c.u].short)+'">'+esc(c.n+' — '+UNIS[c.u].short+' ('+inr(c.fee)+')')+'</option>';}).join(''); }
+function fillLeadCourses(){ document.getElementById('lCourse').innerHTML=COURSES.map(function(c){return '<option value="'+esc(c.n+' — '+UNIS[c.u].short)+'">'+esc(c.n+' — '+UNIS[c.u].short+' ('+inr(effFee(c))+')')+'</option>';}).join(''); }
 function welcomeText(name,course){ return 'Namaste '+name+', welcome to '+brand()+'. I’m '+counsellor()+', your counsellor.\n\nYou enquired about: '+course+'\n\nHere’s the quick plan:\n1) I’ll share the brochure + exact fee breakup\n2) We check eligibility with your marksheets\n3) You apply on the official university portal\n\nWhen is a good 5-minute time to talk today? — '+counsellor(); }
 function addLead(e){ e.preventDefault(); var name=document.getElementById('lName').value.trim(), phone=document.getElementById('lPhone').value.trim(), course=document.getElementById('lCourse').value;
  leads.unshift({id:Date.now(),name:name,phone:phone,email:document.getElementById('lEmail').value.trim(),course:course,city:document.getElementById('lCity').value.trim(),edu:document.getElementById('lEdu').value,note:document.getElementById('lNote').value.trim(),status:'New',date:new Date().toLocaleString('en-IN')});
@@ -675,7 +749,7 @@ function exportLeads(){ if(!leads.length){alert('No leads to export.');return;} 
 function clearLeads(){ if(confirm('Delete all saved leads in this browser?')){ leads=[]; saveState(); renderLeads(); renderDashboard(); } }
 
 /* ============ WHATSAPP: templates, rules, simulator ============ */
-function fillTpl(t){ return t.replace(/\{brand\}/g,brand()).replace(/\{counsellor\}/g,counsellor()).replace(/\{shortlist\}/g,function(){var cs=shortlistCourses();return cs.length?cs.map(function(c){return '• '+c.n+' — '+UNIS[c.u].short+' ('+inr(c.fee)+')';}).join('\n'):'(shortlist a course first, then tap this template)';}); }
+function fillTpl(t){ return t.replace(/\{brand\}/g,brand()).replace(/\{counsellor\}/g,counsellor()).replace(/\{shortlist\}/g,function(){var cs=shortlistCourses();return cs.length?cs.map(function(c){return '• '+c.n+' — '+UNIS[c.u].short+' ('+inr(effFee(c))+')';}).join('\n'):'(shortlist a course first, then tap this template)';}); }
 var TEMPLATES=[
  {t:'Welcome message',b:'Namaste {name}, welcome to {brand}. I’m {counsellor}. Share your course/goal and I’ll send fees + brochure in one message.'},
  {t:'My shortlist',b:'Here is your shortlist from {brand}:\n{shortlist}\nReply with the course name for its brochure.'},
@@ -691,7 +765,7 @@ function addRule(){ var k=document.getElementById('rKey').value.trim().toLowerCa
 function delRule(i){ rules.splice(i,1); saveState(); renderRules(); }
 function botReply(msg){ var m=msg.toLowerCase(); for(var i=0;i<rules.length;i++){ var parts=rules[i].k.split('|'); for(var j=0;j<parts.length;j++){ if(m.indexOf(parts[j].trim())>-1){ return rules[i].v.replace(/\{brand\}/g,brand()).replace(/\{counsellor\}/g,counsellor()); } } }
  var hit=COURSES.filter(function(c){return m.indexOf(c.n.toLowerCase())>-1;})[0];
- if(hit){ return hit.n+' — '+UNIS[hit.u].name+'\nTotal '+inr(hit.fee)+' • '+inr(hit.sem)+'/semester • '+hit.dur+'\n'+UNIS[hit.u].naac+' • UGC-DEB entitled\nReply BROCHURE for the PDF, or APPLY to start.'; }
+ if(hit){ return hit.n+' — '+UNIS[hit.u].name+'\nTotal '+inr(effFee(hit))+' • '+inr(effSem(hit))+'/semester • '+hit.dur+'\n'+UNIS[hit.u].naac+' • UGC-DEB entitled\nReply BROCHURE for the PDF, or APPLY to start.'; }
  return 'Thanks for your message. I can help with fees, brochures, MBA/BCA options and admission steps.\nTry: “MBA fees”, “BCA brochure”, “Apply” — or reply CALL for a counsellor callback.'; }
 function simSend(){ var inp=document.getElementById('chatIn'); var v=inp.value.trim(); if(!v)return; var box=document.getElementById('chatBox');
  box.innerHTML+='<div class="bub me">'+esc(v)+'</div>'; inp.value='';
@@ -704,6 +778,7 @@ function simSend(){ var inp=document.getElementById('chatIn'); var v=inp.value.t
  document.getElementById('fText').addEventListener('input',renderCourses);
  ['fUni','fLevel'].forEach(function(id){ document.getElementById(id).addEventListener('change',renderCourses); });
  document.getElementById('fFee').addEventListener('input',renderCourses);
+ var dc=document.getElementById('shooliniDomicile'); if(dc)dc.checked=shooliniDomicile;
  applySettingsUI(); renderDashboard(); renderUniversities(); renderCourses(); renderCompare(); renderSpecs(); renderBrochures(); fillLeadCourses(); renderLeads(); renderTemplates(); renderRules(); updateCounts();
 })();
 </script>
